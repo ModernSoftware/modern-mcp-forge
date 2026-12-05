@@ -139,6 +139,7 @@ test('download a mixed-project native export, clean-install it and call both wor
     ).files();
     expect([...deliveryFiles.keys()].sort()).toEqual([
       'README.md',
+      'jwt.example.json',
       'pack/mcpack.json',
       'pack/package-lock.json',
       'pack/package.json',
