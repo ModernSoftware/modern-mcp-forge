@@ -1,4 +1,4 @@
-import { loadProjectManifest } from '$lib/server/project/loader';
+import { loadProjectManifest } from '#lib/server/project/loader';
 
 export interface McpRuntimeSummary {
   serverName: string;

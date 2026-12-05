@@ -12,7 +12,7 @@ import {
   ResourceSourceConflictError,
   ResourceSourceError,
   saveResourceSource
-} from '$lib/server/project/resource-source-service';
+} from '#lib/server/project/resource-source-service';
 
 export const GET:
   RequestHandler =

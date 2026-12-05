@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
-import { nativeDocument, readNativeFile } from '$lib/server/sources/authoring';
-import { projectSources } from '$lib/server/sources/manager';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
+import { nativeDocument, readNativeFile } from '#lib/server/sources/authoring';
+import { projectSources } from '#lib/server/sources/manager';
 import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = ({ params }) => {
   const project = getActiveProjectRecord();

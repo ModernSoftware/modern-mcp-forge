@@ -1,6 +1,6 @@
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 
-import { createForgeMcpServer } from '$lib/server/mcp/server';
+import { createForgeMcpServer } from '#lib/server/mcp/server';
 
 /**
  * Serve the same Forge MCP server factory used by Streamable HTTP over the

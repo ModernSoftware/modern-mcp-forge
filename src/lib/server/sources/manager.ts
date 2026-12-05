@@ -44,7 +44,11 @@ export class ProjectSourceManager {
   diagnostics(project: string, source: string) {
     if (this.project !== project) return '';
     if (this.failedSource?.id === source) return this.failedSource.diagnostics;
-    return this.bridgeFailures.get(source) ?? this.adapters.get(source)?.diagnostics?.() ?? '';
+    return (
+      this.bridgeFailures.get(source) ??
+      this.adapters.get(source)?.diagnostics?.() ??
+      ''
+    );
   }
 
   constructor(private factory: SourceFactory = nativeFactory) {}
@@ -446,6 +450,11 @@ export class ProjectSourceManager {
       }
     };
     assertCurrent();
+    if (
+      call.principal &&
+      this.definitions.find((d) => d.id === source)?.kind !== 'native'
+    )
+      throw new Error('Trusted identity is supported only by native sources.');
     const adapter = this.adapters.get(source);
     if (!adapter || adapter.health().status !== 'ready')
       throw new Error('Source is not ready.');
@@ -476,7 +485,9 @@ export class ProjectSourceManager {
         : inspectOriginal || kind === 'resources'
           ? item.name
           : (publication[kind].get(item.name) ?? item.name);
-    const origin = call.origin;
+    // Authenticated results may contain personal data. Do not persist them
+    // in the unauthenticated local execution-history UI.
+    const origin = call.principal ? undefined : call.origin;
     const execution =
       call.kind === 'tool' && origin
         ? tryLogExecution(() =>

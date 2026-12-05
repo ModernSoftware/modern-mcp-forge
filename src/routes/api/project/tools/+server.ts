@@ -5,7 +5,7 @@ import {
   addToolToManifest,
   ManifestAuthoringError,
   ManifestConflictError
-} from '$lib/server/project/manifest-service';
+} from '#lib/server/project/manifest-service';
 
 export const POST: RequestHandler = async ({ request }) => {
   let payload: unknown;

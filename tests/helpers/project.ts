@@ -13,7 +13,7 @@ import type {
   PromptDefinition,
   ResourceDefinition,
   ToolDefinition
-} from '$lib/server/project/schema';
+} from '#lib/server/project/schema';
 
 export function createTempDirectory(prefix = 'modern-mcp-forge-test-'): string {
   return mkdtempSync(join(tmpdir(), prefix));

@@ -1,5 +1,5 @@
-import { getDatabase } from '$lib/server/database';
-import { getActiveProjectKey } from '$lib/server/project/loader';
+import { getDatabase } from '#lib/server/database';
+import { getActiveProjectKey } from '#lib/server/project/loader';
 
 // A local history write failure must not turn a completed upstream operation
 // into a tool error that could prompt an agent to execute it a second time.
@@ -11,8 +11,8 @@ export function tryLogExecution<T>(write: () => T): T | undefined {
   }
 }
 
-import type { ExecutionOrigin } from '$lib/execution-origin';
-export type { ExecutionOrigin } from '$lib/execution-origin';
+import type { ExecutionOrigin } from '#lib/execution-origin';
+export type { ExecutionOrigin } from '#lib/execution-origin';
 
 export interface ExecutionRecord {
   id: number;

@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { getHealthStatus } from '$lib/server/health';
+import { getHealthStatus } from '#lib/server/health';
 
 export function GET() {
   const health = getHealthStatus();

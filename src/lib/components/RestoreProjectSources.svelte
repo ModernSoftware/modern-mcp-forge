@@ -1,9 +1,9 @@
 <script lang="ts">
   import { invalidateAll } from '$app/navigation';
   import type { Snippet } from 'svelte';
-  import { activateProject } from '$lib/client/activate-project';
+  import { activateProject } from '#lib/client/activate-project';
   import ProjectOpening from './ProjectOpening.svelte';
-  import type { ProjectSourceManager } from '$lib/server/sources/manager';
+  import type { ProjectSourceManager } from '#lib/server/sources/manager';
 
   let {
     project,

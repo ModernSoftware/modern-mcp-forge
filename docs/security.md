@@ -10,7 +10,8 @@ Inspect unknown projects before enabling their sources.
 
 Management and MCP endpoints use local Host/Origin checks. Keep the workbench on
 your machine; Compose binds its published port to `127.0.0.1`. These protections
-are not production OAuth, a multi-user login system or per-user authorization.
+do not make the workbench a multi-user login system or application authorization service.
+Optional [JWT validation](jwt-authentication.md) protects MCP calls, not authoring access.
 Do not expose the authoring UI through a public reverse proxy.
 
 ## Credentials and upstream servers
@@ -47,7 +48,7 @@ Cases should use synthetic data. Do not commit real tokens or customer records.
 
 Deploy native capabilities through the exported MCPack server, not the Forge UI.
 For a network listener, follow [native deployment](native-deployment.md): configure
-a service token, TLS and allowed hosts/origins, and use a process manager. A shared
+JWT validation, TLS and allowed hosts/origins, and use a process manager. A shared
 service token is not OAuth delegation or per-user access control. Application
 handlers remain responsible for their business authorization and data access.
 
@@ -71,7 +72,7 @@ do not automatically merge dependency major versions.
 
 ### Security patch release order
 
-Forge and its export template both pin published MCPack **0.9.1**, which uses
+Forge and its export template both pin published MCPack **0.10.0**, which uses
 MCP SDK 2.3.0. For future security patches:
 
 1. Review, merge and publish the MCPack patch using its staged npm workflow and
@@ -104,39 +105,34 @@ patched `dompurify` dependency. The direct dependency and override update the
 dependency graph too. Keep the alias and browser regression check until upstream
 Monaco includes the patched sanitizer; a lockfile-only override is insufficient.
 
-Review dated 2026-11-16: the frozen workbench lockfile reports two moderate and
-four low findings, with no high or critical findings. The separate standalone
-host lockfile reports no vulnerabilities. Hono 4.13.18 and its Node adapter 2.1.8
-remain pinned in the lockfile, clearing the earlier Hono findings.
+Review dated **2026-12-05**: the updated workbench and standalone host lockfiles
+both report **zero known vulnerabilities** in their dependency audits. The audit
+gates remain enabled with no advisory suppressions. This is a dependency result,
+not a guarantee that the application or every supported pack is vulnerability-free.
 
-The moderate findings are assessed as nonblocking for the documented local-only
-workbench based on the current application paths:
+The update includes:
 
-- [Malformed rerouted pathnames](https://github.com/advisories/GHSA-mw6w-2fmv-pvw3)
-  affect SvelteKit 2.70.3. Forge defines no `reroute` hook. The framework fix is
-  available in SvelteKit 2.70.4 (and 3.1.1).
-- [Immutable proxied response headers](https://github.com/advisories/GHSA-rqw3-x7hx-mm3p)
-  affect adapter-node 5.5.7 when an upstream fetch response is returned directly
-  and the adapter attempts to modify its headers. Forge does not relay those
-  response objects: external sources decode MCP results, and Forge's SDK creates
-  its own MCP responses. The adapter fix is in 6.0.1, which requires SvelteKit 3;
-  that migration needs separate testing.
+- SvelteKit **3.5.0**, adapter-node **6.0.6**, Vite Svelte plugin **7.3.3** and
+  Svelte **5.60.2**. Configuration, subpath imports, parameter matchers and hook
+  types follow the [SvelteKit 3 migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3).
+  This supersedes the earlier SvelteKit 2 reachability assessments, including
+  [GHSA-3r8g-jcqq-3p5j](https://github.com/advisories/GHSA-3r8g-jcqq-3p5j).
+- DOMPurify **3.5.1**, retaining the Monaco sanitizer alias and browser test,
+  addresses [GHSA-hrxw-jjj6-2g2j](https://github.com/advisories/GHSA-hrxw-jjj6-2g2j).
+- A **cross-spawn 7.1.1** override keeps MCP SDK consumers on the patched compatible
+  7.x line for [Windows command/argument injection](https://github.com/advisories/GHSA-w3gc-668g-rf8f).
+  Keep direct executable paths and separate arguments; do not concatenate shell commands.
+- MCPack **0.10.0** is pinned in Forge and the independent export lockfile.
+  The authenticated export requires its target configuration and does not export
+  Forge's active JWT file or `.env`/`*.env` files.
 
-Reassess these conclusions if routing, HTTP response forwarding or deployment
-exposure changes. Track the framework maintenance in the [roadmap](roadmap.md).
-Passing the high/critical audit gate does not mean the workbench has zero findings.
-
-The four low findings remain visible. SvelteKit 2's
-[enhanced-form redirect](https://github.com/advisories/GHSA-pfhg-q3qv-9q6r) and
-[prerendered-header](https://github.com/advisories/GHSA-27mw-82g8-phjj) paths are not
-used by Forge (no enhanced form actions or prerendered application pages).
-The [cookie serialization finding](https://github.com/advisories/GHSA-pxg6-pf52-xh8x)
-has no application-controlled cookie name/path/domain sink here.
-[deepmerge prototype poisoning](https://github.com/advisories/GHSA-gcqx-w48m-w2h4)
-is in build dependencies; Forge does not merge untrusted runtime data with it.
-These are code-based reachability assessments, not security guarantees. Review
-them before release and whenever these features are introduced; plan a separately
-tested SvelteKit major upgrade rather than silently forcing it in this patch.
+JWT verification runs before MCP discovery or invocation. A request-scoped
+principal is captured by the server and sent only over the private parent-owned
+stdio channel. Node/Python workers require identity in JWT mode. Public `_meta`
+and arguments cannot assert identity, and external/bridge sources do not receive
+inbound tokens or an invented principal. Authenticated tool results are omitted
+from local execution history. Worker/application code remains trusted and is
+responsible for business authorization, secret handling and ownership checks.
 
 Enable private vulnerability reporting, dependency alerts, secret scanning and
 push protection where available, and require reviews/checks on release branches.

@@ -1,6 +1,11 @@
-import { redirect, type Handle } from '@sveltejs/kit';
+import {
+  withMcpAuthentication,
+  protectedResourceMetadata
+} from '#lib/server/mcp/auth';
+import { redirect } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
-import { hasActiveProject } from '$lib/server/project/loader';
+import { hasActiveProject } from '#lib/server/project/loader';
 
 const projectPagePrefixes = [
   '/tools',
@@ -13,7 +18,21 @@ const projectPagePrefixes = [
 
 const projectApiPrefixes = ['/api/project/', '/api/tools/'];
 
-export const handle: Handle = async ({ event, resolve }) => {
+export const handle: Handle = async (input) => {
+  const path = input.event.url.pathname;
+  if (
+    path === '/.well-known/oauth-protected-resource' ||
+    path === '/.well-known/oauth-protected-resource/mcp'
+  )
+    return protectedResourceMetadata(input.event.request);
+  if (path === '/mcp' || path.startsWith('/mcp/'))
+    return withMcpAuthentication(input.event.request, async () =>
+      resolveProject(input)
+    );
+  return resolveProject(input);
+};
+
+const resolveProject: Handle = async ({ event, resolve }) => {
   const pathname = event.url.pathname;
 
   if (hasActiveProject()) {

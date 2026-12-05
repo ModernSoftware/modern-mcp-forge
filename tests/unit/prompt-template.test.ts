@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { renderPromptTemplate } from '$lib/server/project/prompt-source-service';
+import { renderPromptTemplate } from '#lib/server/project/prompt-source-service';
 
 describe('renderPromptTemplate', () => {
   test('replaces known placeholders', () => {

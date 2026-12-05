@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { validateLocalRequest } from '$lib/server/local-request-guard';
+import { validateLocalRequest } from '#lib/server/local-request-guard';
 
 async function responseBody(response: Response | null) {
   return response ? await response.json() : null;

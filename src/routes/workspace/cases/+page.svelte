@@ -1,5 +1,5 @@
 <script lang="ts">
-  import NamedCases from '$lib/components/NamedCases.svelte';
+  import NamedCases from '#lib/components/NamedCases.svelte';
   let { data } = $props();
 </script>
 

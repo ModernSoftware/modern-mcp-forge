@@ -1,5 +1,5 @@
 import { readdirSync } from 'node:fs';
-import { getProjectRoot } from '$lib/server/project/loader';
+import { getProjectRoot } from '#lib/server/project/loader';
 
 import {
   extname,

@@ -8,8 +8,8 @@ import {
   CaseDefinition,
   SavedCase,
   type ToolCase
-} from '$lib/testing/named-case';
-import { prepareArguments, readArguments } from '$lib/testing/tool-arguments';
+} from '#lib/testing/named-case';
+import { prepareArguments, readArguments } from '#lib/testing/tool-arguments';
 import { atomicWrite } from './authoring';
 import { NativeProjectError } from '../mcpack/session';
 import { getDatabase } from '../database';

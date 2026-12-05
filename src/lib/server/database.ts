@@ -2,7 +2,7 @@ import { Database } from 'bun:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-import { resolveDefaultDatabasePath } from '$lib/server/app-data';
+import { resolveDefaultDatabasePath } from '#lib/server/app-data';
 
 // Source workers survive Vite reloads. The history writer and reader must share
 // the same database owner across reloads as well.

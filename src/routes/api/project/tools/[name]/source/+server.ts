@@ -7,7 +7,7 @@ import {
   saveToolSource,
   ToolSourceConflictError,
   ToolSourceError
-} from '$lib/server/project/source-service';
+} from '#lib/server/project/source-service';
 
 export const GET: RequestHandler = async ({ params }) => {
   try {

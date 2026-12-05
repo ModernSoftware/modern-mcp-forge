@@ -1,4 +1,4 @@
-import { ProjectSourcesSchema } from '$lib/server/sources/schema';
+import { ProjectSourcesSchema } from '#lib/server/sources/schema';
 import { z } from 'zod';
 
 export const ToolArgumentTypeSchema = z.enum([

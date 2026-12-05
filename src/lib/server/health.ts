@@ -1,4 +1,4 @@
-import { checkDatabase } from '$lib/server/database';
+import { checkDatabase } from '#lib/server/database';
 
 export interface HealthStatus {
   status: 'ok' | 'degraded';

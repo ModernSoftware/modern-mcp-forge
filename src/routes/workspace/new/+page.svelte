@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { goto } from '$app/navigation';
-  import MonacoEditor from '$lib/components/MonacoEditor.svelte';
+  import MonacoEditor from '#lib/components/MonacoEditor.svelte';
   let { data } = $props();
   let kind = $state(untrack(() => data.initialKind));
   let name = $state('');

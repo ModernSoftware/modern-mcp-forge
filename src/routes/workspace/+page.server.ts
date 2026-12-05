@@ -1,9 +1,10 @@
+import { jwtStatus } from '#lib/server/mcp/auth';
 import { redirect } from '@sveltejs/kit';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
-import { nativeWorkspace } from '$lib/server/sources/authoring';
-import { projectCatalog } from '$lib/server/sources/catalog';
-import { loadProjectManifest } from '$lib/server/project/loader';
-import { projectSources } from '$lib/server/sources/manager';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
+import { nativeWorkspace } from '#lib/server/sources/authoring';
+import { projectCatalog } from '#lib/server/sources/catalog';
+import { loadProjectManifest } from '#lib/server/project/loader';
+import { projectSources } from '#lib/server/sources/manager';
 export const load = () => {
   const project = getActiveProjectRecord();
   if (!project) redirect(303, '/projects');
@@ -21,6 +22,7 @@ export const load = () => {
   }
   return {
     ...nativeWorkspace(project, manifest),
+    authentication: jwtStatus(),
     cold,
     catalogError,
     snapshot

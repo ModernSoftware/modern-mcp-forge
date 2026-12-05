@@ -1,5 +1,5 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
-import type { ForgeProjectManifest } from '$lib/server/project/schema';
+import type { ForgeProjectManifest } from '#lib/server/project/schema';
 
 export async function executeBuiltinTool(
   handler: string,

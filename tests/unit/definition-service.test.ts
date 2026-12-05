@@ -3,18 +3,18 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import {
   getDefinition,
   listDefinitions
-} from '$lib/server/project/definition-service';
+} from '#lib/server/project/definition-service';
 
 import {
   clearProjectForProcess,
   selectProjectForProcess
-} from '$lib/server/project/project-selection';
+} from '#lib/server/project/project-selection';
 
 import type {
   PromptDefinition,
   ResourceDefinition,
   ToolDefinition
-} from '$lib/server/project/schema';
+} from '#lib/server/project/schema';
 
 import {
   createManifest,

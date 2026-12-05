@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { preloadCode } from '$app/navigation';
-  import type { ProjectSourceManager } from '$lib/server/sources/manager';
+  import type { ProjectSourceManager } from '#lib/server/sources/manager';
 
   let {
     name,

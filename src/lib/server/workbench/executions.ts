@@ -1,6 +1,6 @@
-import { getDatabase } from '$lib/server/database';
+import { getDatabase } from '#lib/server/database';
 
-import { getActiveProjectKey } from '$lib/server/project/loader';
+import { getActiveProjectKey } from '#lib/server/project/loader';
 
 export interface ExecutionListItem {
   id: number;

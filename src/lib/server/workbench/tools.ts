@@ -1,5 +1,5 @@
-import { loadProjectManifest } from '$lib/server/project/loader';
-import { getRuntimeStatus } from '$lib/server/workbench/runtime-status';
+import { loadProjectManifest } from '#lib/server/project/loader';
+import { getRuntimeStatus } from '#lib/server/workbench/runtime-status';
 
 export function getWorkbenchTools() {
   const manifest = loadProjectManifest();

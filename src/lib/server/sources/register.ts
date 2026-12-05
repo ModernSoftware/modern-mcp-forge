@@ -5,6 +5,7 @@ import {
   type ReadResourceResult,
   type GetPromptResult
 } from '@modelcontextprotocol/server';
+import type { TrustedPrincipal } from '@modern-software/mcpack';
 import { z } from 'zod';
 import type { ForgeProjectManifest } from '../project/schema';
 import { projectSources } from './manager';
@@ -12,7 +13,8 @@ import { projectCatalog } from './catalog';
 
 export function registerNativeSources(
   server: McpServer,
-  manifest: ForgeProjectManifest
+  manifest: ForgeProjectManifest,
+  principal?: TrustedPrincipal
 ) {
   const { snapshot, catalogs } = projectCatalog(manifest);
   for (const source of catalogs) {
@@ -26,7 +28,7 @@ export function registerNativeSources(
         manifest.project.id,
         snapshot.generation,
         source.id,
-        { kind, name, arguments: args, signal, origin: 'mcp' }
+        { kind, name, arguments: args, signal, origin: 'mcp', principal }
       );
     for (const tool of source.catalog.tools) {
       server.registerTool(

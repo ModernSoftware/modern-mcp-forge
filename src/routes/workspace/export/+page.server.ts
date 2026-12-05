@@ -1,10 +1,10 @@
 import { redirect } from '@sveltejs/kit';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
-import { loadProjectManifest } from '$lib/server/project/loader';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
+import { loadProjectManifest } from '#lib/server/project/loader';
 import {
   exportSources,
   previewExport
-} from '$lib/server/deployment/native-export';
+} from '#lib/server/deployment/native-export';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ url }) => {

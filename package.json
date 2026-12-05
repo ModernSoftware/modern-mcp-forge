@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "imports": {
-    "#forge-bridges/*": "./runners/bridges/*"
+    "#forge-bridges/*": "./runners/bridges/*",
+    "#forge-native-host": "./runners/native-host.mjs",
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   },
   "scripts": {
     "predev": "bun install --frozen-lockfile",
@@ -30,30 +33,31 @@
     "test:mcpack": "svelte-kit sync && bun run scripts/test-mcpack.ts",
     "check:docs": "bun run scripts/check-docs.ts",
     "audit:dependencies": "bun audit --audit-level=high",
-    "audit:export": "npm audit --prefix src/lib/server/deployment/template --audit-level=high"
+    "audit:export": "npm audit --prefix src/lib/server/deployment/template --audit-level=high",
+    "test:jwt": "svelte-kit sync && bun test --max-concurrency=1 tests/integration/jwt-auth.test.ts tests/e2e/jwt-identity.test.ts"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.53",
+    "@ai-sdk/anthropic": "^4.0.104",
     "@modelcontextprotocol/client": "^2.3.0",
     "@modelcontextprotocol/server": "^2.3.0",
-    "@modern-software/mcpack": "0.9.1",
+    "@modern-software/mcpack": "0.10.0",
     "@strands-agents/sdk": "^1.17.0",
     "acorn": "8.18.0",
     "ai": "^7.0.99",
-    "ai-sdk-ollama": "^4.2.0",
+    "ai-sdk-ollama": "^4.6.3",
     "ajv": "8.20.0",
-    "json-schema-faker": "0.6.3",
+    "json-schema-faker": "0.6.4",
     "monaco-editor": "^0.56.0",
     "zod": "^4.6.7",
-    "dompurify": "3.4.17"
+    "dompurify": "3.5.1"
   },
   "devDependencies": {
-    "@sveltejs/adapter-node": "^5.5.7",
-    "@sveltejs/kit": "^2.70.3",
-    "@sveltejs/vite-plugin-svelte": "^7.3.0",
+    "@sveltejs/adapter-node": "6.0.6",
+    "@sveltejs/kit": "3.5.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@types/bun": "latest",
     "@typescript/native": "npm:typescript@7",
-    "svelte": "^5.57.0",
+    "svelte": "5.60.2",
     "svelte-check": "latest",
     "typescript": "~6",
     "vite": "^8.3.3"
@@ -78,6 +82,10 @@
     "ai-agents"
   ],
   "overrides": {
-    "dompurify": "3.4.17"
+    "dompurify": "3.5.1",
+    "cross-spawn": "7.1.1"
+  },
+  "engines": {
+    "node": ">=22.17"
   }
 }

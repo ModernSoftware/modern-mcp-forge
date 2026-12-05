@@ -1,18 +1,36 @@
-import { registerNativeSources } from '$lib/server/sources/register';
+import { currentPrincipal } from './auth';
+import { registerNativeSources } from '#lib/server/sources/register';
 import { McpServer } from '@modelcontextprotocol/server';
 
-import { executeToolDefinition } from '$lib/server/execution/tool-execution-service';
-import { buildToolInputSchema } from '$lib/server/mcp/input-schema';
-import { buildPromptArgsSchema } from '$lib/server/mcp/prompt-schema';
-import { loadProjectManifest } from '$lib/server/project/loader';
+import { executeToolDefinition } from '#lib/server/execution/tool-execution-service';
+import { buildToolInputSchema } from '#lib/server/mcp/input-schema';
+import { buildPromptArgsSchema } from '#lib/server/mcp/prompt-schema';
+import { loadProjectManifest } from '#lib/server/project/loader';
 import {
   readPromptTemplateText,
   renderPromptTemplate
-} from '$lib/server/project/prompt-source-service';
-import { readResourceText } from '$lib/server/project/resource-source-service';
+} from '#lib/server/project/prompt-source-service';
+import { readResourceText } from '#lib/server/project/resource-source-service';
+import type { ForgeProjectManifest } from '../project/schema';
+
+export function supportsTrustedIdentity(manifest: ForgeProjectManifest) {
+  return (
+    ![...manifest.tools, ...manifest.resources, ...manifest.prompts].some(
+      (item) => item.enabled
+    ) &&
+    !(manifest.sources ?? []).some(
+      (source) => source.enabled && source.kind !== 'native'
+    )
+  );
+}
 
 export function createForgeMcpServer(): McpServer {
   const manifest = loadProjectManifest();
+  const principal = currentPrincipal();
+  if (principal && !supportsTrustedIdentity(manifest))
+    throw new Error(
+      'JWT mode requires a project containing only enabled native sources.'
+    );
   const server = new McpServer(
     {
       name: manifest.server.name,
@@ -36,13 +54,14 @@ export function createForgeMcpServer(): McpServer {
         description: definition.description,
         inputSchema: buildToolInputSchema(definition)
       },
-      async (args) => (
-        await executeToolDefinition(
-          definition,
-          args as Record<string, unknown>,
-          'mcp'
-        )
-      ).result
+      async (args) =>
+        (
+          await executeToolDefinition(
+            definition,
+            args as Record<string, unknown>,
+            'mcp'
+          )
+        ).result
     );
   }
 
@@ -103,6 +122,6 @@ export function createForgeMcpServer(): McpServer {
     );
   }
 
-  registerNativeSources(server, manifest);
+  registerNativeSources(server, manifest, principal);
   return server;
 }

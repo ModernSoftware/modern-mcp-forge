@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ExposureRule } from '$lib/server/sources/schema';
+  import type { ExposureRule } from '#lib/server/sources/schema';
   let {
     kind,
     identity,

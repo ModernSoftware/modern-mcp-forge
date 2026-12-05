@@ -1,6 +1,6 @@
-import { loadProjectManifest } from '$lib/server/project/loader';
+import { loadProjectManifest } from '#lib/server/project/loader';
 
-import { getPromptSourceInfo } from '$lib/server/project/prompt-source-service';
+import { getPromptSourceInfo } from '#lib/server/project/prompt-source-service';
 
 export function getWorkbenchPrompts() {
   const manifest = loadProjectManifest();

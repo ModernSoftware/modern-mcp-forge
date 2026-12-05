@@ -8,7 +8,7 @@ import type {
 
 import {
   listProjectPromptFiles
-} from '$lib/server/project/prompt-files';
+} from '#lib/server/project/prompt-files';
 
 export const GET:
   RequestHandler =

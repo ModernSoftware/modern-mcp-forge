@@ -38,7 +38,7 @@ image, provenance attestation or post-publication smoke test already exists.
 ## Scope and prerequisites
 
 - [ ] Review [release scope and issue mapping](roadmap.md); distinguish completed work from deferred features.
-- [ ] Use the published MCPack 0.9.1 dependency; unset any `FORGE_MCPACK_CLI` override.
+- [ ] Use the published MCPack 0.10.0 dependency; unset any `FORGE_MCPACK_CLI` override.
 - [ ] Fresh `bun install --frozen-lockfile` succeeds; document any project-specific dependencies.
 - [ ] Read the [developer guide](developer-guide.md) as a new user and follow its first-tool example.
 - [ ] Record each finding with reproduction steps, expected/actual behavior and sanitized evidence.
@@ -132,7 +132,7 @@ completed manual acceptance.
 
 - [ ] Resolve release-blocking findings and rerun affected checks on the final commit.
 - [ ] Confirm README, developer guide, changelog, package version, image examples and Compose version all agree on Forge 0.10.0.
-- [ ] Keep MCPack pinned to its independently released 0.9.1; verify the frozen lockfile.
+- [ ] Keep MCPack pinned to its independently released 0.10.0; verify the frozen lockfile.
 - [ ] Verify no secrets, local databases, personal recordings or implementation handoff documents are tracked.
 - [ ] Record acceptance evidence and reconcile completed GitHub issues.
 - [ ] Merge the release candidate into the intended release branch/main after maintainer review.
@@ -142,3 +142,14 @@ completed manual acceptance.
 - [ ] Fresh clone from the tag and fresh pull of the published image both work.
 
 Preparation of this checklist does not create a tag, release or published image.
+
+## MCPack 0.10.0 / JWT integration acceptance
+
+- [ ] Run `bun run test:jwt`: both identities, Node/Python, tools/resources/prompts,
+  spoofing/authentication rejection and clean protected export with Forge stopped.
+- [ ] Complete the [JWT workshop](jwt-authentication.md); optionally repeat the
+  known-working Cognito pool test. Record commit and package versions, never tokens.
+- [ ] Review zero-finding workbench/export audits and all three OS CI checks.
+- [ ] Check SvelteKit 3 browser authoring, cases, export and Docker checks.
+- [ ] Review any remaining security alerts independently; passing dependency
+  audits do not replace application or container security review.

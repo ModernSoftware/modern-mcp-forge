@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { PromptDefinition } from '$lib/server/project/schema';
+import type { PromptDefinition } from '#lib/server/project/schema';
 
 export function buildPromptArgsSchema(prompt: PromptDefinition) {
   const shape: Record<string, z.ZodType> = {};

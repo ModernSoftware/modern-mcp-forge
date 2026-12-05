@@ -6,7 +6,7 @@ import {
   PromptDefinitionSchema,
   ResourceDefinitionSchema,
   ToolDefinitionSchema
-} from '$lib/server/project/schema';
+} from '#lib/server/project/schema';
 
 describe('project schema', () => {
   test('accepts a minimal valid project manifest', () => {

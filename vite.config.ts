@@ -1,9 +1,14 @@
 import { sveltekit } from "@sveltejs/kit/vite";
 import { defineConfig } from "vite";
 import { fileURLToPath } from "node:url";
+import adapter from '@sveltejs/adapter-node';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 export default defineConfig({
-  plugins: [sveltekit()],
+  plugins: [sveltekit({
+    adapter: adapter(),
+    preprocess: vitePreprocess()
+  })],
   resolve: {
     alias: [
       {

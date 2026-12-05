@@ -1,6 +1,6 @@
-import { resolveNodeCommand } from '$lib/server/execution/node-command';
-import { resolvePythonCommand } from '$lib/server/execution/python-command';
-import type { ToolDefinition } from '$lib/server/project/schema';
+import { resolveNodeCommand } from '#lib/server/execution/node-command';
+import { resolvePythonCommand } from '#lib/server/execution/python-command';
+import type { ToolDefinition } from '#lib/server/project/schema';
 
 export interface RuntimeStatus {
   ready: boolean;

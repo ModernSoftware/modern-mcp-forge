@@ -1,9 +1,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { getProcessProjectManifestPath } from '$lib/server/project/project-selection';
-import { ForgeProjectManifestSchema, type ForgeProjectManifest } from '$lib/server/project/schema';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
+import { getProcessProjectManifestPath } from '#lib/server/project/project-selection';
+import { ForgeProjectManifestSchema, type ForgeProjectManifest } from '#lib/server/project/schema';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
 
 export class NoActiveProjectError extends Error {
   constructor() {

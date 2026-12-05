@@ -8,11 +8,11 @@ import type {
 
 import {
   browseDirectories
-} from '$lib/server/filesystem/directory-browser';
+} from '#lib/server/filesystem/directory-browser';
 
 import {
   validateLocalRequest
-} from '$lib/server/local-request-guard';
+} from '#lib/server/local-request-guard';
 
 export const GET:
   RequestHandler =

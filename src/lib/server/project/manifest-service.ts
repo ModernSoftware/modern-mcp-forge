@@ -7,7 +7,7 @@ import {
 } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
-import { getProjectManifestPath } from '$lib/server/project/loader';
+import { getProjectManifestPath } from '#lib/server/project/loader';
 import {
   ForgeProjectManifestSchema,
   PromptDefinitionSchema,
@@ -17,7 +17,7 @@ import {
   type PromptDefinition,
   type ResourceDefinition,
   type ToolDefinition
-} from '$lib/server/project/schema';
+} from '#lib/server/project/schema';
 
 export class ManifestConflictError extends Error {
   constructor(message: string) {

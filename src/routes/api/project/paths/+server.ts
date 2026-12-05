@@ -3,9 +3,9 @@ import { z } from 'zod';
 import {
   applicationRoot,
   browseSourcePaths
-} from '$lib/server/filesystem/source-paths';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
-import { validateLocalRequest } from '$lib/server/local-request-guard';
+} from '#lib/server/filesystem/source-paths';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
+import { validateLocalRequest } from '#lib/server/local-request-guard';
 import type { RequestHandler } from './$types';
 
 const query = z

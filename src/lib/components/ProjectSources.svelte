@@ -1,9 +1,9 @@
 <script lang="ts">
   import SourcePathInput from './SourcePathInput.svelte';
-  import { reloadProjectSources } from '$lib/client/reload-project-sources';
+  import { reloadProjectSources } from '#lib/client/reload-project-sources';
   import { goto, invalidateAll } from '$app/navigation';
-  import type { ProjectSource } from '$lib/server/sources/schema';
-  import type { ProjectSourceManager } from '$lib/server/sources/manager';
+  import type { ProjectSource } from '#lib/server/sources/schema';
+  import type { ProjectSourceManager } from '#lib/server/sources/manager';
   let { projectId, sources, snapshot, catalogError, cold } = $props<{
     projectId: string;
     sources: ProjectSource[];

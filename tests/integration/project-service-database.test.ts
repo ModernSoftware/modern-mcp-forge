@@ -13,7 +13,7 @@ import {
   closeDatabase,
   getDatabase,
   resolveDatabasePath
-} from '$lib/server/database';
+} from '#lib/server/database';
 
 import {
   activateProject,
@@ -25,7 +25,7 @@ import {
   openExistingProject,
   ProjectConflictError,
   ProjectServiceError
-} from '$lib/server/projects/project-service';
+} from '#lib/server/projects/project-service';
 
 import {
   createManifest,

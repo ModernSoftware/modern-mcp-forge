@@ -8,11 +8,11 @@ import {
 } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 
-import { getDatabase } from '$lib/server/database';
+import { getDatabase } from '#lib/server/database';
 import {
   ForgeProjectManifestSchema,
   type ForgeProjectManifest
-} from '$lib/server/project/schema';
+} from '#lib/server/project/schema';
 
 const MANIFEST_FILE_NAME = 'forge.project.json';
 const ACTIVE_PROJECT_KEY = 'active_project_id';

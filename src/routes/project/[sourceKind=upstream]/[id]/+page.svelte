@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { afterConfirmingProjectLeave } from '$lib/navigation/project-leave';
+  import { afterConfirmingProjectLeave } from '#lib/navigation/project-leave';
   import { page } from '$app/state';
   import { goto, invalidateAll } from '$app/navigation';
-  import ConnectionTester from '$lib/components/ConnectionTester.svelte';
-  import ReloadProjectSources from '$lib/components/ReloadProjectSources.svelte';
-  import CapabilityExposure from '$lib/components/CapabilityExposure.svelte';
-  import ExpandableDescription from '$lib/components/ExpandableDescription.svelte';
-  import SourceConnection from '$lib/components/SourceConnection.svelte';
+  import ConnectionTester from '#lib/components/ConnectionTester.svelte';
+  import ReloadProjectSources from '#lib/components/ReloadProjectSources.svelte';
+  import CapabilityExposure from '#lib/components/CapabilityExposure.svelte';
+  import ExpandableDescription from '#lib/components/ExpandableDescription.svelte';
+  import SourceConnection from '#lib/components/SourceConnection.svelte';
   let { data } = $props();
   const categories = ['tools', 'resources', 'prompts'] as const;
   let busy = $state(false);

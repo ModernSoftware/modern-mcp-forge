@@ -8,7 +8,7 @@ import type {
 
 import {
   listProjectResourceFiles
-} from '$lib/server/project/resource-files';
+} from '#lib/server/project/resource-files';
 
 export const GET:
   RequestHandler =

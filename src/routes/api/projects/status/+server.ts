@@ -8,11 +8,11 @@ import type {
 
 import {
   validateLocalRequest
-} from '$lib/server/local-request-guard';
+} from '#lib/server/local-request-guard';
 
 import {
   getActiveProjectContext
-} from '$lib/server/project/loader';
+} from '#lib/server/project/loader';
 
 export const GET:
   RequestHandler =

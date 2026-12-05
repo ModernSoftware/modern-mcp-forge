@@ -4,7 +4,7 @@ import type { RequestHandler } from './$types';
 import {
   executeToolByName,
   ToolNotFoundError
-} from '$lib/server/execution/tool-execution-service';
+} from '#lib/server/execution/tool-execution-service';
 
 export const POST: RequestHandler = async ({ params, request }) => {
   let payload: unknown;

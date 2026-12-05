@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { promptArgumentsSchema } from '$lib/authoring/prompt-arguments';
+  import { promptArgumentsSchema } from '#lib/authoring/prompt-arguments';
   import NamedCases from './NamedCases.svelte';
-  import McpResult from '$lib/components/McpResult.svelte';
-  import ToolArguments from '$lib/components/ToolArguments.svelte';
+  import McpResult from '#lib/components/McpResult.svelte';
+  import ToolArguments from '#lib/components/ToolArguments.svelte';
   import { onDestroy, untrack } from 'svelte';
-  import type { SourceCatalog } from '$lib/server/sources/contracts';
+  import type { SourceCatalog } from '#lib/server/sources/contracts';
   type Kind = 'tool' | 'resource' | 'prompt';
   let {
     projectId,

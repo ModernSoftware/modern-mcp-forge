@@ -1,3 +1,4 @@
+import { jwtRequired, jwtStatus } from '../mcp/auth';
 import {
   capabilityKey,
   capabilityKinds,
@@ -23,6 +24,7 @@ import { resolveDatabasePath } from '../database';
 import { NativeProjectError } from '../mcpack/session';
 import hostPackage from './template/package.json';
 import hostLock from './template/package-lock.json';
+import { localImportScanner } from './local-imports';
 
 const maxBytes = 32 * 1024 * 1024;
 const maxEntries = 2048;
@@ -31,7 +33,7 @@ const json = (value: unknown) => JSON.stringify(value, null, 2) + '\n';
 const dependencies =
   /^(?:package(?:-lock)?\.json|npm-shrinkwrap\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|requirements[^/]*\.txt|pyproject\.toml|uv\.lock|poetry\.lock)$/i;
 const excluded =
-  /^(?:node_modules|venv|__pycache__|coverage|forge\.(?:project|cases)\.json|forge\.db|id_(?:rsa|dsa|ecdsa|ed25519)(?:\.pub)?)$|\.(?:pem|pfx|p12|key|pyc|tgz|zip)$|-(?:shm|wal|journal)$/i;
+  /^(?:node_modules|venv|__pycache__|coverage|forge\.(?:project|cases)\.json|forge\.db|id_(?:rsa|dsa|ecdsa|ed25519)(?:\.pub)?)$|\.(?:env|pem|pfx|p12|key|pyc|tgz|zip)$|-(?:shm|wal|journal)$|\.env\./i;
 type NativeSource = Extract<ProjectSource, { kind: 'native' }>;
 
 export function exportSources(project: ForgeProjectManifest) {
@@ -125,6 +127,10 @@ async function prepare(
     workers.push({
       id,
       module: worker.module,
+      runtime: worker.runtime,
+      imports: [] as string[],
+      warnings: [] as string[],
+      errors: [] as string[],
       environment: worker.inheritEnv,
       assets: Object.values(worker.config)
         .filter((value): value is string => typeof value === 'string')
@@ -145,6 +151,15 @@ async function prepare(
     join(root, 'bridges')
   ]);
   blocked.add(resolveDatabasePath());
+  if (process.env.FORGE_JWT_CONFIG) {
+    const path = resolve(process.env.FORGE_JWT_CONFIG);
+    blocked.add(path);
+    try {
+      blocked.add(realpathSync.native(path));
+    } catch {
+      /* Missing config remains excluded. */
+    }
+  }
   for (const file of [
     ...project.tools.map((t) => t.entrypoint),
     ...project.resources.map((r) => r.source),
@@ -167,12 +182,31 @@ async function prepare(
     }
   }
   const inventory = candidates(folder, blocked);
+  let inspectedBytes = 0;
+  const scanImports = localImportScanner(
+    folder,
+    new Set(inventory.keys()),
+    (path) => {
+      const file = inventory.get(path)!;
+      if ((inspectedBytes += file.size) > maxBytes)
+        throw new NativeProjectError(
+          'JavaScript sources exceed the 32 MiB inspection limit.'
+        );
+      return readExportFile(folder, { path, ...file }).toString('utf8');
+    }
+  );
   for (const worker of workers) {
     worker.assets = worker.assets.filter((name) => inventory.has(name));
     if (!inventory.has(worker.module))
       throw new NativeProjectError(
         'A required worker module is outside the exportable files: ' +
           worker.module
+      );
+    if (worker.runtime === 'node')
+      Object.assign(worker, scanImports(worker.module));
+    else
+      worker.warnings.push(
+        `${worker.module}: select local Python helpers and data files manually.`
       );
   }
   const files = [...inventory]
@@ -184,6 +218,7 @@ async function prepare(
     }));
   const revision = createHash('sha256')
     .update(json(manifest))
+    .update(json(workers))
     .update(json(files.map((f) => [f.path, inventory.get(f.path)])))
     .digest('hex');
   const preview = {
@@ -234,6 +269,8 @@ export async function exportPack(
         'Select only enabled capabilities from this source.'
       );
   const contents = exportContents(preview, [...selected]);
+  if (contents.errors.length)
+    throw new NativeProjectError(contents.errors.join('\n'));
   for (const kind of capabilityKinds) {
     for (let i = manifest[kind].length - 1; i >= 0; i--) {
       if (!selected.has(capabilityKey({ kind, ...manifest[kind][i] })))
@@ -247,7 +284,14 @@ export async function exportPack(
   const inventory = new Map(preview.files.map((f) => [f.path, f]));
   let bytes = 0;
   const entries: Record<string, string | Uint8Array<ArrayBuffer>> = {
-    'package.json': json(hostPackage),
+    'package.json': json(exportHostPackage()),
+    'jwt.example.json': json({
+      profile: 'access-token',
+      issuer: 'https://issuer.example.com/',
+      jwksUri: 'https://issuer.example.com/.well-known/jwks.json',
+      resource: 'https://mcp.example.com/mcp',
+      requiredScopes: ['mcp:invoke']
+    }),
     'package-lock.json': json(hostLock),
     'pack/mcpack.json': json(manifest)
   };
@@ -261,30 +305,48 @@ export async function exportPack(
       throw new NativeProjectError(
         'The selected files exceed the 32 MiB export limit.'
       );
-    const full = containedFile(folder, path);
-    if (relative(realpathSync.native(full), join(folder, path)))
-      throw new NativeProjectError(
-        'A selected path changed. Review the export again.',
-        409
-      );
-    const descriptor = openSync(
-      full,
-      constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0)
-    );
-    try {
-      const info = fstatSync(descriptor);
-      if (!info.isFile() || info.size !== file.size)
-        throw new NativeProjectError(
-          'A selected file changed. Review the export again.',
-          409
-        );
-      entries['pack/' + path] = readFileSync(descriptor);
-    } finally {
-      closeSync(descriptor);
-    }
+    entries['pack/' + path] = readExportFile(folder, file);
   }
   entries['README.md'] = deploymentGuide(id, files, contents.environment);
   return new Bun.Archive(entries, { compress: 'gzip' }).blob();
+}
+
+function readExportFile(folder: string, file: { path: string; size: number }) {
+  const full = containedFile(folder, file.path);
+  if (relative(realpathSync.native(full), join(folder, file.path)))
+    throw new NativeProjectError(
+      'A selected path changed. Review the export again.',
+      409
+    );
+  const descriptor = openSync(
+    full,
+    constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0)
+  );
+  try {
+    const info = fstatSync(descriptor);
+    if (!info.isFile() || info.size !== file.size)
+      throw new NativeProjectError(
+        'A selected file changed. Review the export again.',
+        409
+      );
+    return readFileSync(descriptor);
+  } finally {
+    closeSync(descriptor);
+  }
+}
+
+function exportHostPackage() {
+  if (jwtStatus().mode === 'invalid')
+    throw new NativeProjectError(
+      'Fix FORGE_JWT_CONFIG and restart Forge before exporting.'
+    );
+  const result = structuredClone(hostPackage);
+  if (jwtRequired()) {
+    result.scripts.start = result.scripts['start:jwt'];
+    // No accidental anonymous stdio fallback from a protected export.
+    delete (result.scripts as Record<string, string>)['start:stdio'];
+  }
+  return result;
 }
 
 function deploymentGuide(id: string, files: Set<string>, env: string[]) {
@@ -330,13 +392,25 @@ function deploymentGuide(id: string, files: Set<string>, env: string[]) {
     'npm start',
     '```',
     '',
-    'For a network deployment, set MCPACK_HTTP_TOKEN in your service environment, replace mcp.example.com with the public hostname, and terminate TLS at your reverse proxy. The allowlist takes a hostname without a port.',
+    'JWT access-token validation is available with npm run start:jwt. Copy jwt.example.json to jwt.json and configure the target issuer, trusted JWKS URL, MCP resource URL and required scopes. Do not place client secrets or access tokens in this file or the pack. The example contains placeholders, not working credentials.',
+    '',
+    jwtRequired()
+      ? 'This archive was exported with JWT mode enabled. npm start REQUIRES jwt.json and fails closed without valid configuration. Forge configuration and credentials were not copied. Configure the deployment before starting.'
+      : 'npm start is anonymous local development. Use start:jwt for authenticated HTTP and keep anonymous development on loopback. start:stdio is local process access and does not supply a principal.',
+    '',
+    'For Cognito client credentials use profile cognito-m2m, configure clientIds, and require a resource-specific custom scope such as https://mcp.example.com/mcp/invoke. The machine principal is the app client, not a human customer. In Cognito, also enable the custom scope for the app client.',
+    '',
+    'For local JWT tests, use resource http://localhost:3000/mcp and allowInsecureLoopback: true; then run npm run start:jwt -- --host localhost. Match the resource and scope in the token and configuration.',
+    '',
+    'For a network deployment, terminate TLS at your reverse proxy and set the public hostname allowlist. Do not combine --jwt-config with --token-env.',
     '',
     '```sh',
-    'npm start -- --host 0.0.0.0 --port 3000 --allow-host mcp.example.com --token-env MCPACK_HTTP_TOKEN',
+    'npm run start:jwt -- --host 0.0.0.0 --port 3000 --allow-host mcp.example.com',
     '```',
     '',
-    'Send Authorization: Bearer <token> from the MCP client. For a local stdio client, run npm run --silent start:stdio.',
+    'Send Authorization: Bearer <access-token> from the MCP client on every request. Obtain it from your IdP; the LLM does not generate tokens. Node handlers receive call.principal and Python handlers receive call["principal"]. Handlers remain responsible for authorization and data ownership.',
+    '',
+    'Without a bearer token, /mcp must return 401. Read /.well-known/oauth-protected-resource/mcp to check public authorization metadata. Check valid, expired, wrong-scope and wrong-issuer tokens, and concurrent identities through tools, resources and prompts before deployment.',
     ''
   );
   return lines.join('\n');

@@ -2,7 +2,7 @@
 
 Forge is a local workbench for building, connecting and testing MCP tools,
 static resources and prompts. It publishes the open project's capabilities at
-one MCP endpoint. Native sources use `@modern-software/mcpack@0.9.1` from npm;
+one MCP endpoint. Native sources use `@modern-software/mcpack@0.10.0` from npm;
 Forge and MCPack have independent version numbers.
 
 ## Contents
@@ -24,7 +24,7 @@ Forge and MCPack have independent version numbers.
 ## Install and start
 
 Use Bun as pinned by `packageManager` in [package.json](../package.json), Node.js
-22 or newer, and Python 3.11 or newer if using Python workers/adapters. The optional
+22.17 or newer, and Python 3.11 or newer if using Python workers/adapters. The optional
 [five-framework lab](../examples/bridges/compatibility-lab/README.md) has its own
 requirements: Node 24, Python 3.12 and uv.
 

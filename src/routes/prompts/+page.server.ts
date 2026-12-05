@@ -1,8 +1,8 @@
-import { projectSources } from '$lib/server/sources/manager';
-import { getActiveProjectKey } from '$lib/server/project/loader';
+import { projectSources } from '#lib/server/sources/manager';
+import { getActiveProjectKey } from '#lib/server/project/loader';
 import type { PageServerLoad } from './$types';
 
-import { getWorkbenchPrompts } from '$lib/server/workbench/prompts';
+import { getWorkbenchPrompts } from '#lib/server/workbench/prompts';
 
 export const load: PageServerLoad = async () => ({
   nativeSources:

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { isObject } from '$lib/testing/tool-arguments';
+  import { isObject } from '#lib/testing/tool-arguments';
   import JsonSyntax from './JsonSyntax.svelte';
 
   let { result, heading = 'Result' }: { result: unknown; heading?: string } =

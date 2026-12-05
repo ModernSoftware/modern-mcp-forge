@@ -1,11 +1,11 @@
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
-import { loadProjectManifest } from '$lib/server/project/loader';
-import { validateLocalRequest } from '$lib/server/local-request-guard';
-import { NativeProjectError } from '$lib/server/mcpack/session';
-import { exportPack } from '$lib/server/deployment/native-export';
-import { sourceId } from '$lib/server/sources/schema';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
+import { loadProjectManifest } from '#lib/server/project/loader';
+import { validateLocalRequest } from '#lib/server/local-request-guard';
+import { NativeProjectError } from '#lib/server/mcpack/session';
+import { exportPack } from '#lib/server/deployment/native-export';
+import { sourceId } from '#lib/server/sources/schema';
 import type { RequestHandler } from './$types';
 
 const selection = z

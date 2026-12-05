@@ -4,24 +4,24 @@ import { join } from 'node:path';
 import {
   closeDatabase,
   getDatabase
-} from '$lib/server/database';
+} from '#lib/server/database';
 
 import {
   completeToolExecution,
   failToolExecution,
   startToolExecution
-} from '$lib/server/mcp/execution-log';
+} from '#lib/server/mcp/execution-log';
 
 import {
   clearProjectForProcess,
   selectProjectForProcess
-} from '$lib/server/project/project-selection';
+} from '#lib/server/project/project-selection';
 
 import {
   getExecution,
   getExecutionStats,
   listExecutions
-} from '$lib/server/workbench/executions';
+} from '#lib/server/workbench/executions';
 
 import {
   createManifest,

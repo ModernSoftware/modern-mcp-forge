@@ -15,8 +15,8 @@ import {
   sep
 } from 'node:path';
 
-import { getProjectRoot, loadProjectManifest } from '$lib/server/project/loader';
-import type { ToolDefinition } from '$lib/server/project/schema';
+import { getProjectRoot, loadProjectManifest } from '#lib/server/project/loader';
+import type { ToolDefinition } from '#lib/server/project/schema';
 
 export class ToolSourceError extends Error {
   constructor(message: string) {

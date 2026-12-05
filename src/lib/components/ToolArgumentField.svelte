@@ -6,7 +6,7 @@
     newItem,
     withField,
     type FieldSchema
-  } from '$lib/testing/tool-arguments';
+  } from '#lib/testing/tool-arguments';
 
   let {
     schema,

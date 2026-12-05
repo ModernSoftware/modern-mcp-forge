@@ -3,24 +3,24 @@ import { z } from 'zod';
 import { BridgeSourceAdapter, BridgeStartupError } from './bridge';
 import { createBridgeStarter } from './bridge-starter';
 import type { UpstreamKind } from './upstream';
-import { validateLocalRequest } from '$lib/server/local-request-guard';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
-import { projectTransition } from '$lib/server/mcpack/project-transition';
-import { NativeProjectError } from '$lib/server/mcpack/session';
-import { projectSources } from '$lib/server/sources/manager';
-import { prepareConnectionChange } from '$lib/server/sources/authoring';
-import { validateCatalogNames } from '$lib/server/sources/catalog';
+import { validateLocalRequest } from '#lib/server/local-request-guard';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
+import { projectTransition } from '#lib/server/mcpack/project-transition';
+import { NativeProjectError } from '#lib/server/mcpack/session';
+import { projectSources } from '#lib/server/sources/manager';
+import { prepareConnectionChange } from '#lib/server/sources/authoring';
+import { validateCatalogNames } from '#lib/server/sources/catalog';
 import {
   stageConnectionDraft,
   takeConnectionDraft,
   type VerifiedConnectionChange
-} from '$lib/server/sources/connection-drafts';
-import { ExternalSourceAdapter } from '$lib/server/sources/external';
+} from '#lib/server/sources/connection-drafts';
+import { ExternalSourceAdapter } from '#lib/server/sources/external';
 import {
   ExposureRuleSchema,
   ProjectSourceSchema,
   sourceId
-} from '$lib/server/sources/schema';
+} from '#lib/server/sources/schema';
 
 const identity = {
   projectId: z.string(),

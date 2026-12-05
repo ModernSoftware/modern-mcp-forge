@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import SampleWorker from '$lib/testing/sample-arguments.worker?worker';
+  import SampleWorker from '#lib/testing/sample-arguments.worker?worker';
 
   let { schema, text = $bindable() }: { schema: unknown; text: string } =
     $props();

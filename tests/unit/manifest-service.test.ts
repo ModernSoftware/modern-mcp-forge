@@ -11,18 +11,18 @@ import {
   ManifestDefinitionNotFoundError,
   setDefinitionEnabled,
   updateDefinitionInManifest
-} from '$lib/server/project/manifest-service';
+} from '#lib/server/project/manifest-service';
 
 import {
   clearProjectForProcess,
   selectProjectForProcess
-} from '$lib/server/project/project-selection';
+} from '#lib/server/project/project-selection';
 
 import type {
   PromptDefinition,
   ResourceDefinition,
   ToolDefinition
-} from '$lib/server/project/schema';
+} from '#lib/server/project/schema';
 
 import {
   createManifest,

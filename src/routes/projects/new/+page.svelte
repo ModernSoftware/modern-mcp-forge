@@ -2,7 +2,7 @@
   import { goto, preloadCode } from '$app/navigation';
   import { onMount } from 'svelte';
 
-  import DirectoryPicker from '$lib/components/DirectoryPicker.svelte';
+  import DirectoryPicker from '#lib/components/DirectoryPicker.svelte';
 
   // Prepare the next screen while the user fills out the form.
   onMount(() => {

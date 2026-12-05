@@ -1,13 +1,15 @@
 # Native MCPack integration
 
-Forge 0.10.0 uses `@modern-software/mcpack@0.9.1` from its frozen lockfile. No
+Forge 0.10.0 uses `@modern-software/mcpack@0.10.0` from its frozen lockfile. No
 MCPack checkout, npm token or separate setup is required for ordinary use.
 Install Forge normally, then follow [native authoring](native-authoring.md) or
 the [developer guide](developer-guide.md).
 
 ## Runtime architecture
 
-Forge runs under Bun and launches MCPack's installed CLI explicitly with Node.
+Forge runs under Bun and launches its private native host explicitly with Node.
+That host loads the installed MCPack runtime; native calls travel over a private
+stdio channel that can carry a verified principal separately from arguments.
 Each native source owns an MCPack host and its persistent Node/Python workers.
 The integration uses MCP rather than loading Node's worker runtime into Bun.
 This is distinct from a bridge adapter connecting an existing application.
@@ -21,7 +23,7 @@ node node_modules/@modern-software/mcpack/dist/cli.js serve /path/to/mcpack.json
 
 The second command serves stdio and waits for a client. Add `--transport http
 --port 3000` for HTTP. For portable deployment use [native export](native-deployment.md).
-Node 22+ is required; Python 3.11+ is needed for Python workers. Application code
+Node 22.17+ is required for Forge; Python 3.11+ is needed for Python workers. Application code
 may impose stricter runtime requirements.
 
 ## Lifecycle and editing
@@ -36,7 +38,8 @@ The editor handles manifests and existing declared worker modules inside their
 source folder, including symlink checks. Files have a 256 KiB editor limit and
 revision protection. Use your IDE for helper files, dependency changes and
 TypeScript compilation. Point workers at executable JavaScript/Python.
-Native tool calls join [execution history](app-data.md); source diagnostics retain
+Anonymous local tool calls join [execution history](app-data.md); authenticated
+call inputs/results are not persisted there. Source diagnostics retain
 bounded stderr. Worker listings are configuration, not individual-worker telemetry.
 
 Management access is local. Workers execute trusted code and are not sandboxed.
@@ -68,3 +71,8 @@ return to the registry dependency; verify the published package for release.
 editing/conflicts, restart/recovery, shutdown and HTTP behavior. CI runs it on
 Windows, Linux and macOS. The dedicated command fails if the package CLI cannot
 be found rather than silently skipping native verification.
+
+## JWT and identity
+
+Follow the [JWT authentication workshop](jwt-authentication.md) for local two-client
+tests, Cognito M2M, per-call identity and an authenticated standalone export.
