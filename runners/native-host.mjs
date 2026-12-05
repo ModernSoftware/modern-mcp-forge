@@ -2,14 +2,12 @@ import { z } from 'zod';
 // Private, parent-owned stdio channel. Never expose forge/invoke on HTTP.
 // Node owns MCPack and its workers; Forge's Bun process owns authentication.
 import { dirname, join } from 'node:path';
+import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { ProtocolError } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 
 const [cli, manifest, identityMode] = process.argv.slice(2);
-const { MCPackRuntime, MCPackError, createMcpServer } = await import(
-  pathToFileURL(join(dirname(cli), 'index.js')).href
-);
 
 let runtime;
 let host;
@@ -26,6 +24,25 @@ const stop = () => {
 };
 
 try {
+  const metadata = JSON.parse(
+    await readFile(join(dirname(cli), '../package.json'), 'utf8')
+  );
+  const version = /^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/.exec(
+    metadata.version ?? ''
+  );
+  if (
+    metadata.name !== '@modern-software/mcpack' ||
+    !version ||
+    (Number(version[1]) === 0 && Number(version[2]) < 10)
+  ) {
+    throw new Error(
+      'Forge requires MCPack 0.10.0 or newer. Unset or update FORGE_MCPACK_CLI.'
+    );
+  }
+  // Old overrides must not silently ignore the principal/requirePrincipal contract.
+  const { MCPackRuntime, MCPackError, createMcpServer } = await import(
+    pathToFileURL(join(dirname(cli), 'index.js')).href
+  );
   runtime = await MCPackRuntime.load(manifest, {
     requirePrincipal: identityMode === 'require-principal',
     diagnostic: (id, stream, text) =>

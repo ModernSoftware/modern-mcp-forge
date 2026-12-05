@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { mkdtemp, writeFile, readFile, rm, cp } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, rm, cp } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { existsSync } from 'node:fs';
@@ -267,3 +267,27 @@ test('failed Python binding identifies the expected handler and worker', async (
     expect(failed?.error).toContain('worker "python"');
   } finally { await manager.close(); await rm(root, {recursive: true, force:true}); }
 }, 30000);
+
+test('an old maintainer override is rejected before its runtime can ignore trusted identity', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'forge-old-runtime-'));
+  const previous = process.env.FORGE_JWT_CONFIG;
+  const manager = new NativeProjectManager(() => join(root, 'dist/cli.js'));
+  try {
+    process.env.FORGE_JWT_CONFIG = join(root, 'required.json');
+    await mkdir(join(root, 'dist'));
+    await writeFile(join(root, 'dist/cli.js'), '');
+    await writeFile(join(root, 'dist/index.js'), 'throw new Error("OLD_RUNTIME_EXECUTED");');
+    await writeFile(join(root, 'package.json'), JSON.stringify({ name: '@modern-software/mcpack', version: '0.9.1' }));
+    const manifest = join(root, 'mcpack.json');
+    await writeFile(manifest, JSON.stringify({ schemaVersion: 1, name: 'old-override', version: '1', workers: {} }));
+    const state = await manager.open(manifest);
+    expect(state?.status).toBe('failed');
+    expect(state?.diagnostics).toContain('Forge requires MCPack 0.10.0');
+    expect(state?.diagnostics).not.toContain('OLD_RUNTIME_EXECUTED');
+  } finally {
+    await manager.close();
+    if (previous === undefined) delete process.env.FORGE_JWT_CONFIG;
+    else process.env.FORGE_JWT_CONFIG = previous;
+    await rm(root, { recursive: true, force: true });
+  }
+});

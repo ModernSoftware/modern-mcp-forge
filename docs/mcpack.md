@@ -60,7 +60,9 @@ The script builds/packs that checkout and prints a CLI path. Set
 run `bun run test:mcpack`. See [environment setup](external-sources.md#set-a-bearer-token)
 for shell-specific assignment patterns, substituting the CLI variable and path.
 
-The override is process configuration, not a browser setting. It can include
+The override must be MCPack 0.10.0 or newer; older runtimes are rejected before
+loading because they cannot enforce trusted identity. The override is process
+configuration, not a browser setting. It can include
 uncommitted MCPack code. Use a clean pinned revision for reproducible tests.
 An old `.mcpack-runtime` folder alone does not select it. Unset the override to
 return to the registry dependency; verify the published package for release.
