@@ -35,6 +35,14 @@ in [PR #30](https://github.com/ModernSoftware/modern-mcp-forge/pull/30).
 The [release checklist](release-checklist.md) records the final manual and
 automated acceptance evidence. Tagging and publishing remain maintainer actions.
 
+## MCPack 0.10.0 integration update
+
+JWT access-token validation and trusted native Node/Python identity are implemented
+with a [local/Cognito workshop](jwt-authentication.md) and authenticated standalone
+export rehearsal. The SvelteKit 3 migration and patched dependencies replace the
+previous framework audit backlog; see [security](security.md). Customer login and
+identity-to-customer authorization remain gas-demo application work.
+
 ## Deferred work
 
 | Item | Scope |
@@ -47,7 +55,6 @@ automated acceptance evidence. Tagging and publishing remain maintainer actions.
 | .NET/Go | MCPack runtime contracts and parity first, then Forge authoring/integration |
 | Broader authoring/testing | Folder editing, compilation, resource/prompt cases and a supported saved-case CI runner |
 | Broader MCP relay | Resource templates/subscriptions, server-initiated sampling/elicitation and task APIs |
-| Svelte dependency maintenance | Update SvelteKit 2 to its patched line and evaluate the SvelteKit 3/adapter-node 6 migration; retain the [current advisory assessments](security.md) and repeat browser, cross-platform and container checks |
 
 These are not hidden promises in the 0.10.0 release. Use the
 [release checklist](release-checklist.md) to finish acceptance before adding scope.

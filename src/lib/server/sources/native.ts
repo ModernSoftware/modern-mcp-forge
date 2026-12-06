@@ -45,7 +45,8 @@ export class NativeSourceAdapter implements SourceAdapter {
       call.kind,
       call.name,
       call.arguments,
-      call.signal
+      call.signal,
+      call.principal
     );
   }
 

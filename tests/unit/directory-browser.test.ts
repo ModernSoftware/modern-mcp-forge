@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import {
   browseDirectories,
   listFilesystemRoots
-} from '$lib/server/filesystem/directory-browser';
+} from '#lib/server/filesystem/directory-browser';
 
 import {
   createTempDirectory,

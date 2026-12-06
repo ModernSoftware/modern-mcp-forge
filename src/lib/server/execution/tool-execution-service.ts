@@ -1,14 +1,14 @@
 import type { CallToolResult } from '@modelcontextprotocol/server';
 
-import { ToolProcessError } from '$lib/server/execution/errors';
-import { executeExternalTool } from '$lib/server/execution/process-runner';
+import { ToolProcessError } from '#lib/server/execution/errors';
+import { executeExternalTool } from '#lib/server/execution/process-runner';
 import {
   completeToolExecution,
   failToolExecution,
   startToolExecution
-} from '$lib/server/mcp/execution-log';
-import { loadProjectManifest } from '$lib/server/project/loader';
-import type { ToolDefinition } from '$lib/server/project/schema';
+} from '#lib/server/mcp/execution-log';
+import { loadProjectManifest } from '#lib/server/project/loader';
+import type { ToolDefinition } from '#lib/server/project/schema';
 
 export class ToolNotFoundError extends Error {
   constructor(toolName: string) {

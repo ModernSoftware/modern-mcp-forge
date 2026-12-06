@@ -4,8 +4,8 @@
   import {
     canLeaveProject,
     registerProjectLeaveGuard
-  } from '$lib/navigation/project-leave';
-  import type { ProjectSource } from '$lib/server/sources/schema';
+  } from '#lib/navigation/project-leave';
+  import type { ProjectSource } from '#lib/server/sources/schema';
   import { onMount, untrack } from 'svelte';
   let {
     projectId,

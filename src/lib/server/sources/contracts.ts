@@ -4,6 +4,8 @@ import type { ProjectSource } from './schema';
 
 export type SourceCatalog = NativeCatalog;
 export interface SourceCall {
+  /** Populated exclusively by Forge after JWT verification. */
+  principal?: import('@modern-software/mcpack').TrustedPrincipal;
   kind: NativeKind;
   name: string;
   arguments: Record<string, unknown>;

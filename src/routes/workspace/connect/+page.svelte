@@ -1,5 +1,5 @@
 <script lang="ts">
-  import SourceConnection from '$lib/components/SourceConnection.svelte';
+  import SourceConnection from '#lib/components/SourceConnection.svelte';
   import { page } from '$app/state';
   let bridge = $derived(page.url.searchParams.get('kind') === 'bridge');
   let { data } = $props();

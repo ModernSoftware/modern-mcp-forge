@@ -1,17 +1,17 @@
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
-import { CaseDefinition } from '$lib/testing/named-case';
+import { CaseDefinition } from '#lib/testing/named-case';
 import {
   caseFile,
   listCases,
   runCase,
   saveCase
-} from '$lib/server/sources/named-cases';
-import { projectSources } from '$lib/server/sources/manager';
-import { NativeProjectError } from '$lib/server/mcpack/session';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
-import { validateLocalRequest } from '$lib/server/local-request-guard';
+} from '#lib/server/sources/named-cases';
+import { projectSources } from '#lib/server/sources/manager';
+import { NativeProjectError } from '#lib/server/mcpack/session';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
+import { validateLocalRequest } from '#lib/server/local-request-guard';
 
 const base = {
   projectId: z.string(),

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import MonacoEditor from '$lib/components/MonacoEditor.svelte';
-  import InContextDefinitionEditor from '$lib/components/InContextDefinitionEditor.svelte';
+  import MonacoEditor from '#lib/components/MonacoEditor.svelte';
+  import InContextDefinitionEditor from '#lib/components/InContextDefinitionEditor.svelte';
 
   let { data } = $props();
 

@@ -1,5 +1,5 @@
-import { loadProjectManifest } from '$lib/server/project/loader';
-import type { DefinitionKind } from '$lib/server/project/manifest-service';
+import { loadProjectManifest } from '#lib/server/project/loader';
+import type { DefinitionKind } from '#lib/server/project/manifest-service';
 
 export function getDefinition(kind: DefinitionKind, name: string) {
   const manifest = loadProjectManifest();

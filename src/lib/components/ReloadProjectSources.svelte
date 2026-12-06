@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invalidateAll } from '$app/navigation';
-  import { reloadProjectSources } from '$lib/client/reload-project-sources';
+  import { reloadProjectSources } from '#lib/client/reload-project-sources';
   let {
     projectId,
     generation,

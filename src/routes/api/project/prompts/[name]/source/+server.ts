@@ -12,7 +12,7 @@ import {
   PromptSourceError,
   readPromptTemplate,
   savePromptTemplate
-} from '$lib/server/project/prompt-source-service';
+} from '#lib/server/project/prompt-source-service';
 
 export const GET:
   RequestHandler =

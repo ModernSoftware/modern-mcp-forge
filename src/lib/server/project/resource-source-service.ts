@@ -19,9 +19,9 @@ import {
 import {
   getProjectRoot,
   loadProjectManifest
-} from '$lib/server/project/loader';
+} from '#lib/server/project/loader';
 
-import type { ResourceDefinition } from '$lib/server/project/schema';
+import type { ResourceDefinition } from '#lib/server/project/schema';
 
 const MAX_RESOURCE_BYTES = 8 * 1024 * 1024;
 

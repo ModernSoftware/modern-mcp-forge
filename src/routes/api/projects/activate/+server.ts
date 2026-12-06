@@ -1,7 +1,7 @@
-import { projectSources } from '$lib/server/sources/manager';
-import { startProjectSources } from '$lib/server/sources/project';
-import { nativeProjects } from '$lib/server/mcpack/session';
-import { projectTransition } from '$lib/server/mcpack/project-transition';
+import { projectSources } from '#lib/server/sources/manager';
+import { startProjectSources } from '#lib/server/sources/project';
+import { nativeProjects } from '#lib/server/mcpack/session';
+import { projectTransition } from '#lib/server/mcpack/project-transition';
 import {
   json
 } from '@sveltejs/kit';
@@ -12,13 +12,13 @@ import type {
 
 import {
   validateLocalRequest
-} from '$lib/server/local-request-guard';
+} from '#lib/server/local-request-guard';
 
 import {
   activateProject,
   getActiveProjectRecord,
   ProjectServiceError
-} from '$lib/server/projects/project-service';
+} from '#lib/server/projects/project-service';
 
 export const POST:
   RequestHandler =

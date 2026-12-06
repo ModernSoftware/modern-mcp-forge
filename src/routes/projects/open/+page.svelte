@@ -1,8 +1,8 @@
 <script lang="ts">
-  import ProjectOpening from '$lib/components/ProjectOpening.svelte';
+  import ProjectOpening from '#lib/components/ProjectOpening.svelte';
   import { goto } from '$app/navigation';
 
-  import DirectoryPicker from '$lib/components/DirectoryPicker.svelte';
+  import DirectoryPicker from '#lib/components/DirectoryPicker.svelte';
 
   let folderPath = $state('');
 

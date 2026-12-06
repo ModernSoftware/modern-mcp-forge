@@ -15,3 +15,6 @@ test-results
 
 # Private local MCPack installation
 .mcpack-runtime/
+
+# Synthetic JWT workshop and private validator configuration
+.forge-jwt-lab/

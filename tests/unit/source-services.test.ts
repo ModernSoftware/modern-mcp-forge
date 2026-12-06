@@ -16,12 +16,12 @@ import {
   readPromptTemplate,
   readPromptTemplateText,
   savePromptTemplate
-} from '$lib/server/project/prompt-source-service';
+} from '#lib/server/project/prompt-source-service';
 
 import {
   clearProjectForProcess,
   selectProjectForProcess
-} from '$lib/server/project/project-selection';
+} from '#lib/server/project/project-selection';
 
 import {
   createStarterResourceSource,
@@ -31,7 +31,7 @@ import {
   ResourceSourceConflictError,
   ResourceSourceError,
   saveResourceSource
-} from '$lib/server/project/resource-source-service';
+} from '#lib/server/project/resource-source-service';
 
 import {
   createStarterSource,
@@ -40,13 +40,13 @@ import {
   saveToolSource,
   ToolSourceConflictError,
   ToolSourceError
-} from '$lib/server/project/source-service';
+} from '#lib/server/project/source-service';
 
 import type {
   PromptDefinition,
   ResourceDefinition,
   ToolDefinition
-} from '$lib/server/project/schema';
+} from '#lib/server/project/schema';
 
 import {
   createManifest,

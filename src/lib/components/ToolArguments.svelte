@@ -8,7 +8,7 @@
     prepareArguments,
     readArguments,
     withField
-  } from '$lib/testing/tool-arguments';
+  } from '#lib/testing/tool-arguments';
 
   let {
     schema,

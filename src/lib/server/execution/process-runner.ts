@@ -3,11 +3,11 @@ import {
   ForgeToolExecutionResponseSchema,
   type ForgeToolExecutionRequest,
   type ForgeToolResult
-} from '$lib/server/execution/protocol';
-import { ToolProcessError } from '$lib/server/execution/errors';
-import { resolveToolCommand } from '$lib/server/execution/command';
-import { getProjectRoot } from '$lib/server/project/loader';
-import type { ToolDefinition } from '$lib/server/project/schema';
+} from '#lib/server/execution/protocol';
+import { ToolProcessError } from '#lib/server/execution/errors';
+import { resolveToolCommand } from '#lib/server/execution/command';
+import { getProjectRoot } from '#lib/server/project/loader';
+import type { ToolDefinition } from '#lib/server/project/schema';
 
 export interface ExternalToolExecution {
   result: ForgeToolResult;

@@ -8,11 +8,11 @@ import type {
 
 import {
   getPromptSourceInfo
-} from '$lib/server/project/prompt-source-service';
+} from '#lib/server/project/prompt-source-service';
 
 import {
   getWorkbenchPrompt
-} from '$lib/server/workbench/prompts';
+} from '#lib/server/workbench/prompts';
 
 export const load:
   PageServerLoad =

@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { closeDatabase } from '$lib/server/database';
+import { closeDatabase } from '#lib/server/database';
 
 import {
   clearProjectForProcess,
   selectProjectForProcess
-} from '$lib/server/project/project-selection';
+} from '#lib/server/project/project-selection';
 
 import { handle } from '../../src/hooks.server';
 
@@ -22,7 +22,8 @@ let sandbox: string;
 async function invoke(path: string) {
   return handle({
     event: {
-      url: new URL(`http://localhost:5173${path}`)
+      url: new URL(`http://localhost:5173${path}`),
+      request: new Request(`http://localhost:5173${path}`)
     } as any,
     resolve: async () => new Response('resolved', { status: 200 })
   } as any);

@@ -8,13 +8,13 @@ import {
   getProjectManifestPath,
   getProjectRoot,
   loadProjectManifest
-} from '$lib/server/project/loader';
+} from '#lib/server/project/loader';
 
 import {
   clearProjectForProcess,
   getProcessProjectManifestPath,
   selectProjectForProcess
-} from '$lib/server/project/project-selection';
+} from '#lib/server/project/project-selection';
 
 import {
   createManifest,

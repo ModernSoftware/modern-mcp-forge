@@ -1,12 +1,12 @@
 import { json } from '@sveltejs/kit';
 import { z } from 'zod';
 import type { RequestHandler } from './$types';
-import { validateLocalRequest } from '$lib/server/local-request-guard';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
-import { projectTransition } from '$lib/server/mcpack/project-transition';
-import { NativeProjectError } from '$lib/server/mcpack/session';
-import { projectSources } from '$lib/server/sources/manager';
-import { startProjectSources } from '$lib/server/sources/project';
+import { validateLocalRequest } from '#lib/server/local-request-guard';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
+import { projectTransition } from '#lib/server/mcpack/project-transition';
+import { NativeProjectError } from '#lib/server/mcpack/session';
+import { projectSources } from '#lib/server/sources/manager';
+import { startProjectSources } from '#lib/server/sources/project';
 import {
   setCapabilityEnabled,
   createNativeCapability,
@@ -17,7 +17,7 @@ import {
   createNativeSource,
   readNativeFile,
   saveNativeFile
-} from '$lib/server/sources/authoring';
+} from '#lib/server/sources/authoring';
 
 const identity = { projectId: z.string(), id: z.string().min(1) };
 const generation = { generation: z.number().int().nonnegative() };

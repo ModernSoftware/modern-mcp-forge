@@ -20,7 +20,7 @@ Forge combines native MCPack sources, project-owned bridge adapters and external
 Streamable HTTP servers into one project MCP endpoint. Author tools, static
 resources and prompts; inspect the catalog; test real implementations; and choose
 what agents can discover. Native sources run with the published
-`@modern-software/mcpack@0.9.1` dependency and can deploy without Forge.
+`@modern-software/mcpack@0.10.0` dependency and can deploy without Forge.
 
 ## Features
 
@@ -38,7 +38,7 @@ what agents can discover. Native sources run with the published
 
 ## Start locally
 
-Install Bun **1.4.2** and Node.js **22+**. Python **3.11+** is needed for Python
+Install Bun **1.4.2** and Node.js **22.17+**. Python **3.11+** is needed for Python
 sources. The optional compatibility lab has additional pinned requirements.
 
 ```sh
@@ -96,3 +96,5 @@ Read the [security model](docs/security.md) before attaching applications.
 
 Built by [Modern Software](https://github.com/ModernSoftware).
 Licensed under [Apache-2.0](LICENSE).
+
+JWT access-token validation and trusted Node/Python identity: [workshop and Cognito verification](docs/jwt-authentication.md). Forge requires Node 22.17+ and remains a local authoring workbench.

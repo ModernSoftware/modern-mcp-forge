@@ -8,11 +8,11 @@ import type {
 
 import {
   getResourceSourceInfo
-} from '$lib/server/project/resource-source-service';
+} from '#lib/server/project/resource-source-service';
 
 import {
   getWorkbenchResource
-} from '$lib/server/workbench/resources';
+} from '#lib/server/workbench/resources';
 
 export const load:
   PageServerLoad =

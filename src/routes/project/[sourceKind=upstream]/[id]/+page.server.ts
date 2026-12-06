@@ -1,4 +1,4 @@
-import { projectSources } from '$lib/server/sources/manager';
+import { projectSources } from '#lib/server/sources/manager';
 import { error } from '@sveltejs/kit';
 import { load as workspace } from '../../../workspace/+page.server';
 import type { PageServerLoad } from './$types';

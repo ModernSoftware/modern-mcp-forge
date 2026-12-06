@@ -9,7 +9,7 @@ import {
   setDefinitionEnabled,
   updateDefinitionInManifest,
   type DefinitionKind
-} from '$lib/server/project/manifest-service';
+} from '#lib/server/project/manifest-service';
 
 function parseKind(value: string): DefinitionKind | null {
   switch (value) {

@@ -34,7 +34,7 @@
     let themeObserver: MutationObserver | undefined;
 
     void (async () => {
-      const module = await import('$lib/client/monaco');
+      const module = await import('#lib/client/monaco');
 
       // The component might have been destroyed while Monaco was loading.
       if (disposed) {

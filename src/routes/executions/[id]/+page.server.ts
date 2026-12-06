@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 
-import { getExecution } from '$lib/server/workbench/executions';
+import { getExecution } from '#lib/server/workbench/executions';
 
 export const load: PageServerLoad = async ({ params }) => {
   const id = Number(params.id);

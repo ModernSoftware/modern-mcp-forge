@@ -1,5 +1,5 @@
-import { loadProjectManifest } from '$lib/server/project/loader';
-import { getResourceSourceInfo } from '$lib/server/project/resource-source-service';
+import { loadProjectManifest } from '#lib/server/project/loader';
+import { getResourceSourceInfo } from '#lib/server/project/resource-source-service';
 
 export function getWorkbenchResources() {
   const manifest = loadProjectManifest();

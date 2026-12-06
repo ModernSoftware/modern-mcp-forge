@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import { atPointer, type ToolCase } from '$lib/testing/named-case';
-  import type { listCases, runCase } from '$lib/server/sources/named-cases';
+  import { atPointer, type ToolCase } from '#lib/testing/named-case';
+  import type { listCases, runCase } from '#lib/server/sources/named-cases';
   let {
     projectId,
     generation,

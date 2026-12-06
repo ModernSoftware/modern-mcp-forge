@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ProjectSources from '$lib/components/ProjectSources.svelte';
+  import ProjectSources from '#lib/components/ProjectSources.svelte';
   let { data } = $props();
 </script>
 
@@ -11,6 +11,21 @@
     <p>Manage source lifecycles and inspect worker definitions.</p>
   </div>
   <a class="secondary-button" href="/workspace">Open workspace</a>
+</section>
+<section class="glass-card workflow-form" aria-label="MCP authentication">
+  <h2>MCP authentication</h2>
+  {#if data.authentication.mode === 'jwt'}
+    <p>JWT access tokens required. Verified identity reaches native Node and Python handlers for each call.</p>
+    <p>Resource: <code>{data.authentication.resource}</code></p>
+    <p>Issuer: <code>{data.authentication.issuer}</code></p>
+    <p>Profile: <code>{data.authentication.profile}</code> · Scopes: {data.authentication.scopes.join(', ')}</p>
+    <p>Use an MCP client with a bearer access token to test authenticated calls. Workbench tests have no identity and are rejected by protected native workers. Authenticated calls are not saved to execution history.</p>
+  {:else if data.authentication.mode === 'invalid'}
+    <p role="alert">JWT configuration is invalid. MCP requests are blocked. Check FORGE_JWT_CONFIG and restart Forge.</p>
+  {:else}
+    <p>Local development without authentication. Handlers receive no trusted principal.</p>
+  {/if}
+  <p>Set FORGE_JWT_CONFIG in Forge's launching environment and restart to enable JWT validation. JWT mode supports native sources; it does not sign users in or forward tokens to external servers. Keep the workbench on loopback.</p>
 </section>
 <ProjectSources
   projectId={data.project.id}

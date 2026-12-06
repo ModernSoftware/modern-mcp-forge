@@ -4,7 +4,7 @@ import { z } from 'zod';
 import type {
   ToolArgumentDefinition,
   ToolDefinition
-} from '$lib/server/project/schema';
+} from '#lib/server/project/schema';
 
 function buildFieldSchema(
   definition: ToolArgumentDefinition

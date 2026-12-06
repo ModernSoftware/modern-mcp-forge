@@ -1,3 +1,6 @@
+import { z } from 'zod';
+import { jwtRequired } from '../mcp/auth';
+import type { TrustedPrincipal } from '@modern-software/mcpack';
 import { ManifestSchema } from '@modern-software/mcpack';
 import { diagnosticExcerpt, missingHandlerMessage } from './diagnostic-text';
 import { installedMCPackCli } from './cli-path';
@@ -7,7 +10,7 @@ import { NativeNodeTransport } from './node-transport';
 import { createHash } from 'node:crypto';
 import { readFile, realpath, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
-import { resolveNodeCommand } from '$lib/server/execution/node-command';
+import { resolveNodeCommand } from '#lib/server/execution/node-command';
 
 const MAX_FILE_BYTES = 256 * 1024;
 export class NativeProjectError extends Error {
@@ -46,7 +49,8 @@ interface NativeSession {
   error?: string;
 }
 
-const digest = (text: string) => createHash('sha256').update(text).digest('hex');
+const digest = (text: string) =>
+  createHash('sha256').update(text).digest('hex');
 
 /** One native project per Forge process. Lifecycle mutations are serialized. */
 export class NativeProjectManager {
@@ -78,7 +82,11 @@ export class NativeProjectManager {
       const manifestPath = await realpath(resolve(filename));
       // Parse before replacing the current project; MCPack owns full validation.
       const manifest = JSON.parse(await this.readLimited(manifestPath));
-      if (manifest.schemaVersion !== 1 || !manifest.workers || typeof manifest.name !== 'string') {
+      if (
+        manifest.schemaVersion !== 1 ||
+        !manifest.workers ||
+        typeof manifest.name !== 'string'
+      ) {
         throw new NativeProjectError('Select a native MCPack v1 manifest.');
       }
       await this.stop();
@@ -127,12 +135,17 @@ export class NativeProjectManager {
     session.error = undefined;
     session.diagnostics = '';
     session.catalog = { tools: [], resources: [], prompts: [] };
-    const client = new Client({ name: 'modern-mcp-forge-native', version: '0.10.0' });
+    const client = new Client({
+      name: 'modern-mcp-forge-native',
+      version: '0.10.0'
+    });
     let manifest: any;
     try {
       manifest = JSON.parse(await this.readLimited(session.manifestPath));
       session.files = [session.manifestPath];
-      for (const worker of Object.values(manifest.workers ?? {}) as { module?: unknown }[]) {
+      for (const worker of Object.values(manifest.workers ?? {}) as {
+        module?: unknown;
+      }[]) {
         if (typeof worker.module !== 'string') continue;
         const filename = await this.withinRoot(session, worker.module);
         if (!session.files.includes(filename)) session.files.push(filename);
@@ -145,7 +158,13 @@ export class NativeProjectManager {
       const node = resolveNodeCommand();
       const transport = new NativeNodeTransport({
         command: node.executable,
-        args: [...node.prefixArgs, cli, 'serve', session.manifestPath],
+        args: [
+          ...node.prefixArgs,
+          Bun.resolveSync('#forge-native-host', process.cwd()),
+          cli,
+          session.manifestPath,
+          ...(jwtRequired() ? ['require-principal'] : [])
+        ],
         cwd: dirname(session.manifestPath),
         shutdownMs:
           Math.min(
@@ -170,7 +189,8 @@ export class NativeProjectManager {
       client.onclose = () => {
         if (session.status === 'ready') {
           session.status = 'failed';
-          session.error = 'MCPack disconnected. Inspect diagnostics and restart.';
+          session.error =
+            'MCPack disconnected. Inspect diagnostics and restart.';
         }
       };
       session.client = client;
@@ -198,19 +218,23 @@ export class NativeProjectManager {
       await client.close().catch(() => {});
       const validated = ManifestSchema.safeParse(manifest);
       const pack = validated.success ? validated.data : undefined;
-      const secrets = Object.values(pack?.workers ?? {}).flatMap(worker => [
+      const secrets = Object.values(pack?.workers ?? {}).flatMap((worker) => [
         ...Object.values(worker.env ?? {}),
-        ...(worker.inheritEnv ?? []).map(key => process.env[key] ?? '')
+        ...(worker.inheritEnv ?? []).map((key) => process.env[key] ?? '')
       ]);
-      session.error = missingHandlerMessage(session.diagnostics, pack)
-        ?? (error instanceof Error ? error.message : String(error));
+      session.error =
+        missingHandlerMessage(session.diagnostics, pack) ??
+        (error instanceof Error ? error.message : String(error));
       session.diagnostics = diagnosticExcerpt(session.diagnostics, secrets);
       session.client = undefined;
       // Keep the selected project editable after a failed startup.
     }
   }
 
-  private async collect(list: (params?: { cursor?: string }) => Promise<any>, key: string) {
+  private async collect(
+    list: (params?: { cursor?: string }) => Promise<any>,
+    key: string
+  ) {
     const items: any[] = [];
     let cursor: string | undefined;
     const seen = new Set<string>();
@@ -227,7 +251,10 @@ export class NativeProjectManager {
 
   private requireProject(project: string): NativeSession {
     if (!this.session || this.session.manifestPath !== project) {
-      throw new NativeProjectError('The selected project changed. Reload this page.', 409);
+      throw new NativeProjectError(
+        'The selected project changed. Reload this page.',
+        409
+      );
     }
     return this.session;
   }
@@ -236,7 +263,10 @@ export class NativeProjectManager {
   connection() {
     const session = this.session;
     if (!session || session.status !== 'ready' || !session.client) {
-      throw new NativeProjectError(session?.error ?? 'Open a native MCPack project first.', 503);
+      throw new NativeProjectError(
+        session?.error ?? 'Open a native MCPack project first.',
+        503
+      );
     }
     const generation = session.generation;
     const client = session.client;
@@ -264,20 +294,34 @@ export class NativeProjectManager {
     kind: NativeKind,
     name: string,
     args: Record<string, unknown>,
-    signal?: AbortSignal
+    signal?: AbortSignal,
+    principal?: TrustedPrincipal
   ) {
     this.requireProject(project);
     const connection = this.connection();
     connection.assertReady();
-    const options = { signal, timeout: 300_000 };
-    if (kind === 'tool') return connection.client.callTool({ name, arguments: args }, options);
-    if (kind === 'resource') return connection.client.readResource({ uri: name }, options);
-    if (Object.values(args).some((value) => typeof value !== 'string'))
+    if (
+      kind === 'prompt' &&
+      Object.values(args).some((value) => typeof value !== 'string')
+    )
       throw new NativeProjectError('Prompt arguments must be strings.');
-    return connection.client.getPrompt(
-      { name, arguments: args as Record<string, string> },
-      options
+    // This custom method exists only on the parent-owned stdio host. Public
+    // HTTP callers cannot choose a principal, including through MCP _meta.
+    const result = await connection.client.request(
+      {
+        method: 'forge/invoke',
+        params: {
+          kind,
+          name,
+          arguments: args,
+          ...(principal ? { principal } : {})
+        }
+      },
+      z.record(z.string(), z.unknown()),
+      { signal, timeout: 300_000 }
     );
+    connection.assertReady();
+    return result;
   }
 
   private async withinRoot(session: NativeSession, filename: string) {
@@ -285,7 +329,9 @@ export class NativeProjectManager {
     const path = await realpath(resolve(root, filename));
     const rel = relative(root, path);
     if (rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel)) {
-      throw new NativeProjectError('Source files must remain inside the native project.');
+      throw new NativeProjectError(
+        'Source files must remain inside the native project.'
+      );
     }
     return path;
   }
@@ -293,7 +339,9 @@ export class NativeProjectManager {
   private async editable(session: NativeSession, filename: string) {
     const path = await this.withinRoot(session, filename);
     if (!session.files.includes(path))
-      throw new NativeProjectError('Only the manifest and declared worker modules can be edited.');
+      throw new NativeProjectError(
+        'Only the manifest and declared worker modules can be edited.'
+      );
     return path;
   }
 
@@ -310,24 +358,38 @@ export class NativeProjectManager {
     return { path, content, revision: digest(content) };
   }
 
-  saveSource(project: string, filename: string, content: string, revision: string) {
+  saveSource(
+    project: string,
+    filename: string,
+    content: string,
+    revision: string
+  ) {
     return this.exclusive(async () => {
       const session = this.requireProject(project);
       const path = await this.editable(session, filename);
       if (Buffer.byteLength(content) > MAX_FILE_BYTES)
         throw new NativeProjectError('File exceeds the 256 KiB editor limit.');
       if (digest(await this.readLimited(path)) !== revision)
-        throw new NativeProjectError('File changed on disk. Reload before saving.', 409);
+        throw new NativeProjectError(
+          'File changed on disk. Reload before saving.',
+          409
+        );
       if (path === session.manifestPath) JSON.parse(content);
       await this.stop();
       await writeFile(path, content, 'utf8');
       session.generation = ++this.generation;
       await this.start(session);
-      return { source: await this.readSource(project, path), project: this.snapshot() };
+      return {
+        source: await this.readSource(project, path),
+        project: this.snapshot()
+      };
     });
   }
 }
 
 // Retain one owner across Vite module reloads; child stdin closes on host exit.
-const globalState = globalThis as typeof globalThis & { forgeNativeProject?: NativeProjectManager };
-export const nativeProjects = (globalState.forgeNativeProject ??= new NativeProjectManager());
+const globalState = globalThis as typeof globalThis & {
+  forgeNativeProject?: NativeProjectManager;
+};
+export const nativeProjects = (globalState.forgeNativeProject ??=
+  new NativeProjectManager());

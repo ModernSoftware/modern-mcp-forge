@@ -1,15 +1,15 @@
 <script lang="ts">
-  import NamedCases from '$lib/components/NamedCases.svelte';
-  import McpResult from '$lib/components/McpResult.svelte';
-  import ToolArguments from '$lib/components/ToolArguments.svelte';
+  import NamedCases from '#lib/components/NamedCases.svelte';
+  import McpResult from '#lib/components/McpResult.svelte';
+  import ToolArguments from '#lib/components/ToolArguments.svelte';
   import { onMount } from 'svelte';
   import {
     registerProjectLeaveGuard,
     canLeaveProject
-  } from '$lib/navigation/project-leave';
+  } from '#lib/navigation/project-leave';
   import { beforeNavigate, invalidateAll } from '$app/navigation';
-  import MonacoEditor from '$lib/components/MonacoEditor.svelte';
-  import NativeDefinitionEditor from '$lib/components/NativeDefinitionEditor.svelte';
+  import MonacoEditor from '#lib/components/MonacoEditor.svelte';
+  import NativeDefinitionEditor from '#lib/components/NativeDefinitionEditor.svelte';
   let { data } = $props();
   let busy = $state(false);
   let error = $state('');

@@ -4,15 +4,15 @@ import type {
 
 import {
   resolveDatabasePath
-} from '$lib/server/database';
+} from '#lib/server/database';
 
 import {
   getActiveProjectContext
-} from '$lib/server/project/loader';
+} from '#lib/server/project/loader';
 
 import {
   listProjects
-} from '$lib/server/projects/project-service';
+} from '#lib/server/projects/project-service';
 
 export const load:
   PageServerLoad =

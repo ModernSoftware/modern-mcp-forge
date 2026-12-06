@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { forgeMcpHandler } from "$lib/server/mcp/handler";
+import { forgeMcpHandler } from "#lib/server/mcp/handler";
 
 test("MCP body limit rejects declared and streamed bodies before creating a project server", async () => {
   for (const streamed of [false, true]) {

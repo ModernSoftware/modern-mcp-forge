@@ -19,7 +19,7 @@ import type {
 
 import {
   validateLocalRequest
-} from '$lib/server/local-request-guard';
+} from '#lib/server/local-request-guard';
 
 function validateFolderName(
   value: string

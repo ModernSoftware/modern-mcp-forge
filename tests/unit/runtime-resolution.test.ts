@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
-import { resolveNodeCommand } from '$lib/server/execution/node-command';
-import { resolvePythonCommand } from '$lib/server/execution/python-command';
-import { getRuntimeStatus } from '$lib/server/workbench/runtime-status';
+import { resolveNodeCommand } from '#lib/server/execution/node-command';
+import { resolvePythonCommand } from '#lib/server/execution/python-command';
+import { getRuntimeStatus } from '#lib/server/workbench/runtime-status';
 
 describe('runtime resolution', () => {
   test('Bun runtime reports the current executable', () => {

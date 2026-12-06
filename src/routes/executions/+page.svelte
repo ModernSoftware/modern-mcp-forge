@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { executionOriginLabel } from '$lib/execution-origin';
+  import { executionOriginLabel } from '#lib/execution-origin';
   import { onMount } from 'svelte';
   import { invalidate } from '$app/navigation';
 

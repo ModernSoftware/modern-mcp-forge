@@ -7,7 +7,7 @@ import type {
 
 import {
   listProjectSourceFiles
-} from '$lib/server/project/project-files';
+} from '#lib/server/project/project-files';
 
 export const GET: RequestHandler = async ({
   url

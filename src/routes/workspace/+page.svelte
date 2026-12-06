@@ -1,11 +1,11 @@
 <script lang="ts">
-  import ExpandableDescription from '$lib/components/ExpandableDescription.svelte';
+  import ExpandableDescription from '#lib/components/ExpandableDescription.svelte';
   import { page } from '$app/state';
   import {
     readWorkspaceView,
     saveWorkspaceView
-  } from '$lib/client/workspace-view';
-  import ReloadProjectSources from '$lib/components/ReloadProjectSources.svelte';
+  } from '#lib/client/workspace-view';
+  import ReloadProjectSources from '#lib/components/ReloadProjectSources.svelte';
   import { invalidateAll } from '$app/navigation';
   let { data } = $props();
   const callKind = {
@@ -14,7 +14,7 @@
     prompts: 'prompt'
   } as const;
   let busy = $state(false);
-  let endpoint = $derived(new URL('/mcp', page.url).href);
+  let endpoint = $derived(new URL('/mcp', page.url.href).href);
   let copyNotice = $state('');
   async function copyEndpoint() {
     try {

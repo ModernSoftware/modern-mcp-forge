@@ -10,7 +10,7 @@ import type {
   PromptDefinition,
   ResourceDefinition,
   ToolDefinition
-} from '$lib/server/project/schema';
+} from '#lib/server/project/schema';
 
 import {
   createManifest,

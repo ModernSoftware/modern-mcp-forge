@@ -12,7 +12,9 @@ const child = Bun.spawn(
     '--max-concurrency=1',
     'tests/integration/mcpack-session.test.ts',
     'tests/e2e/mcpack-http.test.ts',
-    'tests/e2e/native-authoring.test.ts'
+    'tests/e2e/native-authoring.test.ts',
+    'tests/integration/jwt-auth.test.ts',
+    'tests/e2e/jwt-identity.test.ts'
   ],
   { stdout: 'inherit', stderr: 'inherit', env: { ...process.env } }
 );

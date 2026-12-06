@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { afterConfirmingProjectLeave } from '$lib/navigation/project-leave';
+  import { afterConfirmingProjectLeave } from '#lib/navigation/project-leave';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
   import '../app.css';
 
-  import RestoreProjectSources from '$lib/components/RestoreProjectSources.svelte';
-  import ThemeSwitch from '$lib/components/ThemeSwitch.svelte';
+  import RestoreProjectSources from '#lib/components/RestoreProjectSources.svelte';
+  import ThemeSwitch from '#lib/components/ThemeSwitch.svelte';
 
   let { data, children } = $props();
 

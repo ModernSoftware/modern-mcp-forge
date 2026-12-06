@@ -1,10 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateLocalRequest } from '$lib/server/local-request-guard';
-import { getActiveProjectRecord } from '$lib/server/projects/project-service';
-import { projectTransition } from '$lib/server/mcpack/project-transition';
-import { projectSources } from '$lib/server/sources/manager';
-import { startProjectSources } from '$lib/server/sources/project';
+import { validateLocalRequest } from '#lib/server/local-request-guard';
+import { getActiveProjectRecord } from '#lib/server/projects/project-service';
+import { projectTransition } from '#lib/server/mcpack/project-transition';
+import { projectSources } from '#lib/server/sources/manager';
+import { startProjectSources } from '#lib/server/sources/project';
 
 export const GET: RequestHandler = ({ request, url }) => {
   const rejected = validateLocalRequest(request);

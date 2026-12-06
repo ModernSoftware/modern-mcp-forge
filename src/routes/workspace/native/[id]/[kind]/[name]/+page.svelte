@@ -4,25 +4,25 @@
     promptDefinitions,
     promptArgumentsSchema,
     type PromptArgument
-  } from '$lib/authoring/prompt-arguments';
+  } from '#lib/authoring/prompt-arguments';
   import { page } from '$app/state';
-  import JsonModeSwitch from '$lib/components/JsonModeSwitch.svelte';
-  import NamedCases from '$lib/components/NamedCases.svelte';
-  import McpResult from '$lib/components/McpResult.svelte';
-  import ToolArguments from '$lib/components/ToolArguments.svelte';
-  import { reloadProjectSources } from '$lib/client/reload-project-sources';
+  import JsonModeSwitch from '#lib/components/JsonModeSwitch.svelte';
+  import NamedCases from '#lib/components/NamedCases.svelte';
+  import McpResult from '#lib/components/McpResult.svelte';
+  import ToolArguments from '#lib/components/ToolArguments.svelte';
+  import { reloadProjectSources } from '#lib/client/reload-project-sources';
   import { onMount, tick } from 'svelte';
   import {
     registerProjectLeaveGuard,
     canLeaveProject
-  } from '$lib/navigation/project-leave';
+  } from '#lib/navigation/project-leave';
   import { beforeNavigate, goto, invalidateAll } from '$app/navigation';
-  import MonacoEditor from '$lib/components/MonacoEditor.svelte';
+  import MonacoEditor from '#lib/components/MonacoEditor.svelte';
   import {
     schemaFields,
     fieldsSchema,
     type SchemaField
-  } from '$lib/authoring/schema-fields';
+  } from '#lib/authoring/schema-fields';
   let { data } = $props();
   const tabs = ['Definition', 'Code', 'Test'] as const;
   type EditorTab = (typeof tabs)[number];

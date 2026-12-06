@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   FORGE_TOOL_ABI_VERSION,
   ForgeToolExecutionResponseSchema
-} from '$lib/server/execution/protocol';
+} from '#lib/server/execution/protocol';
 
 describe('Forge Tool ABI response schema', () => {
   test('accepts a successful text result', () => {

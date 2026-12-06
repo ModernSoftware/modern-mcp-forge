@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { activateProject } from '$lib/client/activate-project';
-  import ProjectOpening from '$lib/components/ProjectOpening.svelte';
+  import { activateProject } from '#lib/client/activate-project';
+  import ProjectOpening from '#lib/components/ProjectOpening.svelte';
   import { goto } from '$app/navigation';
 
   let { data } = $props();

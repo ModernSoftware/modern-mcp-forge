@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { executionOriginLabel } from '$lib/execution-origin';
+  import { executionOriginLabel } from '#lib/execution-origin';
   let { data } = $props();
 
   const formatDate = (value: string | null) =>

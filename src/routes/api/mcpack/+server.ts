@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { validateLocalRequest } from '$lib/server/local-request-guard';
+import { validateLocalRequest } from '#lib/server/local-request-guard';
 const retired: RequestHandler = ({ request }) =>
   validateLocalRequest(request) ??
   json(
