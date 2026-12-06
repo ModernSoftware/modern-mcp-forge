@@ -90,7 +90,7 @@ Run the archive outside the original project and stop Forge while testing it.
 Verify the chosen catalog, each selected capability type, a business failure and
 required environment values. Do not copy `node_modules` or a host virtual
 environment to another platform. The archive's MCPack dependency remains 0.10.0;
-its application package version is independent of Forge 0.10.0.
+its application package version is independent of Forge 0.11.0.
 
 The basic host requires Node 22+, but application code can require a newer
 runtime (the compatibility lab uses Node 24). Python must be installed on the

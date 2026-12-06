@@ -5,6 +5,9 @@ on:
     branches:
       - main
       - v0.10.0
+      - release/**
+    tags:
+      - v*
   pull_request:
   workflow_dispatch:
 

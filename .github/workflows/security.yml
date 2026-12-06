@@ -1,7 +1,8 @@
 name: Dependency security
 on:
   push:
-    branches: [main, v0.10.0]
+    branches: [main, v0.10.0, 'release/**']
+    tags: ['v*']
   pull_request:
   schedule:
     - cron: "37 8 * * 1"

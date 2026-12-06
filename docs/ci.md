@@ -1,8 +1,9 @@
 # Continuous integration
 
 [CI](../.github/workflows/ci.yml) runs on pull requests, pushes to `main` and
-`v0.10.0`, and manual dispatch. Ubuntu, Windows and macOS install the Bun version
-from `package.json`, Node 22 and Python 3.13, then run:
+`release/**` (plus the legacy `v0.10.0` branch), version tags `v*`, and manual
+dispatch. Ubuntu, Windows and macOS install the Bun version from `package.json`,
+Node 22 and Python 3.13, then run:
 
 - Frozen dependency install and runtime diagnostics.
 - Repository documentation link checks.

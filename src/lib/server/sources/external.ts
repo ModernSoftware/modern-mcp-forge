@@ -47,7 +47,7 @@ export class ExternalSourceAdapter implements SourceAdapter {
       );
     const client = new Client({
       name: 'modern-mcp-forge-external',
-      version: '0.10.0'
+      version: '0.11.0'
     });
     this.client = client;
     let authStatus: number | undefined;

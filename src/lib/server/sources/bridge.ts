@@ -151,7 +151,7 @@ export class BridgeSourceAdapter implements SourceAdapter {
     }));
     const client = (this.client = new Client({
       name: 'modern-mcp-forge-bridge',
-      version: '0.10.0'
+      version: '0.11.0'
     }));
     client.onclose = () => {
       if (this.status !== 'stopped') this.status = 'failed';

@@ -5,7 +5,7 @@ import { nativeProjects, NativeProjectError, type NativeProjectManager } from '.
 export function createNativeMcpServer(manager: NativeProjectManager = nativeProjects) {
   const connection = manager.connection();
   const server = new Server(
-    { name: connection.name, version: '0.10.0' },
+    { name: connection.name, version: '0.11.0' },
     {
       capabilities: { tools: {}, resources: {}, prompts: {} }
     }

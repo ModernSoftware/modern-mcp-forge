@@ -12,7 +12,7 @@ Local-first · Node and Python · Git-friendly · Windows, macOS and Linux
 
 </div>
 
-This guide describes **Forge 0.10.0**. See
+This guide describes **Forge 0.11.0**. See
 [GitHub Releases](https://github.com/ModernSoftware/modern-mcp-forge/releases)
 for publication dates, version tags and release notes.
 
@@ -24,7 +24,7 @@ what agents can discover. Native sources run with the published
 
 ## Features
 
-| Workflow | Included in 0.10.0 |
+| Workflow | Included in 0.11.0 |
 | --- | --- |
 | Projects | Create/open/close, searchable recents, source groups and remembered workspace filters |
 | Native authoring | Node/Python workers, schemas, Monaco code editing, resources and prompts |
@@ -33,6 +33,7 @@ what agents can discover. Native sources run with the published
 | Testing | Schema-driven forms, JSON editing, sample inputs, formatted results and supported image previews |
 | Regression cases | Named inputs, expected success/tool error/invalid input, exact assertions and sequential batches |
 | Agent exposure | Hide upstream capabilities, set public aliases/descriptions and resolve naming collisions |
+| Trusted identity | Optional JWT access-token validation and verified per-call identity for native Node/Python sources |
 | Diagnostics | Source lifecycle/recovery and local tool execution history |
 | Deployment | Native source tar.gz archive with selected files, dependency manifests and standalone MCPack host |
 
@@ -63,6 +64,9 @@ With the project open, copy its agent URL from the workspace (normally
 Reconnect after source/catalog/exposure changes. Closing the project stops its
 sources and makes the interactive endpoint unavailable.
 
+To require JWT access tokens, follow the [local and Cognito workshop](docs/jwt-authentication.md).
+JWT mode supports native-only projects; Forge remains a local authoring workbench.
+
 For client-launched sessions, use [stdio](docs/mcp-stdio.md). For a model-driven
 walkthrough, see the [Strands agent example](examples/agent/README.md).
 
@@ -91,10 +95,8 @@ Read the [security model](docs/security.md) before attaching applications.
 - [Documentation index](docs/README.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [Contributing](CONTRIBUTING.md), [testing](docs/testing.md) and [CI](docs/ci.md)
-- [0.10.0 release checklist](docs/release-checklist.md) and [roadmap](docs/roadmap.md)
+- [0.11.0 release checklist](docs/release-checklist.md) and [roadmap](docs/roadmap.md)
 - [Changelog](CHANGELOG.md)
 
 Built by [Modern Software](https://github.com/ModernSoftware).
 Licensed under [Apache-2.0](LICENSE).
-
-JWT access-token validation and trusted Node/Python identity: [workshop and Cognito verification](docs/jwt-authentication.md). Forge requires Node 22.17+ and remains a local authoring workbench.

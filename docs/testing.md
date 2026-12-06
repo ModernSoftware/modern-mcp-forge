@@ -197,7 +197,8 @@ platform. See [Continuous integration](ci.md).
 
 ## What automated tests intentionally do not replace
 
-The following still need a manual test pass before 0.10.0:
+Automated checks do not establish acceptance for the following areas. Review the
+affected areas for each release and record the actual manual scope:
 
 - visual layout and responsive behavior
 - Monaco keyboard/editor ergonomics
@@ -210,7 +211,7 @@ The following still need a manual test pass before 0.10.0:
 
 `bun run check` and `bun run build` provide compile-time coverage for all Svelte
 components, while the manual pass covers browser UX. Track that final pass with
-the [0.10.0 release checklist](release-checklist.md).
+the [0.11.0 release checklist](release-checklist.md).
 
 ## Test isolation
 
