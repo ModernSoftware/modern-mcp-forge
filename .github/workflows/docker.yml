@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-        description: Optional GHCR version to publish, for example 0.10.0
+        description: Optional GHCR version to publish, for example 0.11.0
         required: false
         type: string
 

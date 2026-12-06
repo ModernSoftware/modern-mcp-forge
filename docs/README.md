@@ -1,6 +1,6 @@
 # Documentation
 
-Start with the **[0.10.0 developer guide](developer-guide.md)**. It walks through
+Start with the **[0.11.0 developer guide](developer-guide.md)**. It walks through
 installation, source selection, authoring, bridges, testing and native export.
 
 ## Build and connect
@@ -20,6 +20,7 @@ installation, source selection, authoring, bridges, testing and native export.
 - [MCP stdio](mcp-stdio.md): explicit project selection and client configuration.
 - [Docker](docker.md): local builds, versioned images, mounts and environments.
 - [Application data](app-data.md): portable files, local state and backups.
+- [JWT authentication](jwt-authentication.md): two-client identity workshop and Cognito M2M verification.
 - [Security model](security.md): trust, credentials, network boundaries and deployment scope.
 - [Troubleshooting](troubleshooting.md): common failures and recovery.
 - [Legacy compatibility](legacy-compatibility.md): older projects and deliberate migration.
@@ -35,6 +36,6 @@ installation, source selection, authoring, bridges, testing and native export.
 
 - [Contributing](../CONTRIBUTING.md)
 - [Testing](testing.md) and [continuous integration](ci.md)
-- [Release rehearsal checklist](release-checklist.md)
+- [Release rehearsal checklist](release-checklist.md) and [0.11.0 release notes](releases/v0.11.0.md)
 - [Roadmap and acceptance mapping](roadmap.md)
 - [Changelog](../CHANGELOG.md)

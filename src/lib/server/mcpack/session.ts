@@ -137,7 +137,7 @@ export class NativeProjectManager {
     session.catalog = { tools: [], resources: [], prompts: [] };
     const client = new Client({
       name: 'modern-mcp-forge-native',
-      version: '0.10.0'
+      version: '0.11.0'
     });
     let manifest: any;
     try {

@@ -7,7 +7,7 @@ host runtimes, IDE builds or platform-specific dependencies.
 
 ## Rehearse the candidate before publication
 
-The repository's Compose configuration targets `0.10.0` and includes a local
+The repository's Compose configuration targets `0.11.0` and includes a local
 build definition. Until that image is published, build from the checked-out
 candidate rather than pulling an older `edge` image:
 
@@ -22,14 +22,14 @@ volume preserves local state at `/data` across container replacement.
 
 ## Use a published version
 
-After the 0.10.0 release image is available:
+After the 0.11.0 release image is available:
 
 ```sh
 docker compose pull
 docker compose up -d --no-build
 ```
 
-The image is `ghcr.io/modernsoftware/modern-mcp-forge:0.10.0`. Select another
+The image is `ghcr.io/modernsoftware/modern-mcp-forge:0.11.0`. Select another
 published version with `MCP_FORGE_IMAGE`; `edge` follows qualifying changes on
 `main` and is not necessarily the current integration/rehearsal branch.
 
@@ -37,7 +37,7 @@ Linux/macOS/Git Bash:
 
 ```sh
 export MCP_FORGE_PROJECTS_ROOT=/absolute/path/to/projects
-export MCP_FORGE_IMAGE=ghcr.io/modernsoftware/modern-mcp-forge:0.10.0
+export MCP_FORGE_IMAGE=ghcr.io/modernsoftware/modern-mcp-forge:0.11.0
 docker compose up -d --no-build
 ```
 
@@ -45,7 +45,7 @@ PowerShell:
 
 ```powershell
 $env:MCP_FORGE_PROJECTS_ROOT = 'C:/repos/mcp-projects'
-$env:MCP_FORGE_IMAGE = 'ghcr.io/modernsoftware/modern-mcp-forge:0.10.0'
+$env:MCP_FORGE_IMAGE = 'ghcr.io/modernsoftware/modern-mcp-forge:0.11.0'
 docker compose up -d --no-build
 ```
 

@@ -7,7 +7,7 @@ are useful after removing private paths, tokens and business data.
 
 ## Development
 
-Target the active integration branch (`v0.10.0` during its rehearsal). Keep a PR
+Target `main` unless a maintainer identifies a release branch. Keep a PR
 focused and describe behavior and validation. Do not commit local databases,
 installed dependencies, credentials or implementation-session transcripts.
 

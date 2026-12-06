@@ -1,4 +1,4 @@
-# Modern MCP Forge 0.10.0 developer guide
+# Modern MCP Forge 0.11.0 developer guide
 
 Forge is a local workbench for building, connecting and testing MCP tools,
 static resources and prompts. It publishes the open project's capabilities at
@@ -350,7 +350,7 @@ authentication diagnostics, naming and protocol limits.
 
 ### Why Inspector sometimes needs reconnecting
 
-MCP supports optional `list_changed` notifications. Forge 0.10.0 builds its
+MCP supports optional `list_changed` notifications. Forge 0.11.0 builds its
 exposed catalog from the current source generation and requires clients to
 reconnect after source restarts or exposure changes. A client can otherwise keep
 its earlier discovery results. Hiding a capability or changing its alias also

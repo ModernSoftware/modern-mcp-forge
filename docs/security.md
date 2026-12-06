@@ -105,7 +105,8 @@ patched `dompurify` dependency. The direct dependency and override update the
 dependency graph too. Keep the alias and browser regression check until upstream
 Monaco includes the patched sanitizer; a lockfile-only override is insufficient.
 
-Review dated **2026-12-05**: the updated workbench and standalone host lockfiles
+Review dated **2026-12-05**, rechecked **2026-12-06** for the 0.11.0 release:
+the updated workbench and standalone host lockfiles
 both report **zero known vulnerabilities** in their dependency audits. The audit
 gates remain enabled with no advisory suppressions. This is a dependency result,
 not a guarantee that the application or every supported pack is vulnerability-free.

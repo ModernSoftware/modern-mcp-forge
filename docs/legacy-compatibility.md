@@ -1,6 +1,6 @@
 # Legacy project compatibility
 
-Forge 0.10.0 creates native MCPack capabilities by default. Older projects may
+Forge 0.11.0 creates native MCPack capabilities by default. Older projects may
 still contain top-level `tools`, `resources` and `prompts` in `forge.project.json`.
 The workspace identifies these as legacy and links to their existing editors.
 They remain executable; they are not unused code to remove during release cleanup.

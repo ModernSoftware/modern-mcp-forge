@@ -1,39 +1,63 @@
-# Forge 0.10.0 release rehearsal checklist
+# Forge 0.11.0 release rehearsal checklist
 
 Use a fresh checkout of the release candidate and a new project directory.
 Record the commit, OS, Bun/Node/Python versions, browser and test date. These
 checkboxes are a reusable verification guide; the dated record below identifies
-the evidence collected for 0.10.0. Publication remains a separate maintainer step.
+the evidence collected for 0.11.0. Publication remains a separate maintainer step.
 
-## Acceptance record — 2026-11-16
+## Acceptance record — 2026-12-06
 
-The maintainer reported passing the local automated suite and Windows manual QA
-after pulling implementation commit `0fe57e33a0142b7493faef7ff394f56bec058005`,
-subsequently integrated through [PR #30](https://github.com/ModernSoftware/modern-mcp-forge/pull/30).
-The report covered forgetting/reopening projects, new projects, native tools,
-resources and prompts across runtimes, named test cases, external server
-connections, Inspector discovery and execution history. An exported native pack
-ran independently and referenced MCPack 0.9.1. This records maintainer-reported
-manual results; it does not claim a separate manual rehearsal on macOS or Linux.
+Implementation [PR #46](https://github.com/ModernSoftware/modern-mcp-forge/pull/46)
+was merged as `4c844667832894627ecbeb30ac61e360727d2aac`. Its tested head was
+`d3695edb3d1bca7df25711529f700fbf3987ac21`. The release-preparation PR changes
+version metadata, documentation and release/tag verification triggers; it must
+pass its own checks before publication. Its PR Checks tab is the record for the
+final candidate; the links below identify the implementation acceptance baseline.
 
-Automated verification of that implementation passed:
+On December 6, Diego reported passing the JWT workshop in Windows Git Bash on
+`feat/mcpack-jwt-security`. The terminal evidence verifies:
 
-- [CI](https://github.com/ModernSoftware/modern-mcp-forge/actions/runs/43493975839):
-  Ubuntu, Windows and macOS, documentation/type checks, unit/integration and E2E
-  tests, published-MCPack integration, coverage and production build.
-- [Multilanguage examples](https://github.com/ModernSoftware/modern-mcp-forge/actions/runs/43493975917):
-  five-framework/native parity, browser checks and Linux/Windows native exports.
-- [Docker](https://github.com/ModernSoftware/modern-mcp-forge/actions/runs/43493975734):
-  image build and health smoke test.
-- [Dependency security](https://github.com/ModernSoftware/modern-mcp-forge/actions/runs/43493975732):
-  both high/critical gates passed. The refreshed 2026-11-16 audit and the
-  assessment of two moderate/four low workbench findings are in
-  [the security guide](security.md); the exported host audit is clean.
+- `agent-a`, `agent-b` and concurrent `both` probes: verified identity in Node
+  and Python, resources and prompts, automatic token renewal, and rejection of
+  incorrect credentials/scopes.
+- Unauthenticated `/mcp`: 401 with the protected-resource metadata challenge.
+- Public `/.well-known/oauth-protected-resource/mcp`: 200 with resource,
+  authorization server and scope information.
+- Restarting Forge with the existing Cognito validator configuration and running
+  `probe.mjs live`: successful real Cognito M2M identity in both runtimes,
+  resources and prompts. No browser login or new customer identity was involved.
 
-Run the configured checks on the final housekeeping commit before merging
-[PR #4](https://github.com/ModernSoftware/modern-mcp-forge/pull/4), then verify
-main-branch and publication jobs. This record does not claim a tag, published
-image, provenance attestation or post-publication smoke test already exists.
+This is maintainer-reported acceptance. The supplied output does not record a
+commit SHA, so it is not presented as a separate manual run on an exact release
+commit. No credentials, token contents or account-specific identifiers are stored
+in this record. A new manual macOS/Linux or public deployment run is not claimed.
+
+All final implementation PR checks passed:
+
+- [CI](https://github.com/ModernSoftware/modern-mcp-forge/actions/runs/47581324192):
+  Linux, Windows, macOS and coverage; 247 unit/integration, 11 E2E and 10 published
+  MCPack integration tests, documentation/type checks and production builds.
+- [Multilanguage examples](https://github.com/ModernSoftware/modern-mcp-forge/actions/runs/47581324228):
+  Node/Python compatibility, clean Linux/Windows exports and Chrome authoring,
+  testing and export checks.
+- [Docker](https://github.com/ModernSoftware/modern-mcp-forge/actions/runs/47581324137):
+  image build and container health smoke test.
+- [Dependency security](https://github.com/ModernSoftware/modern-mcp-forge/actions/runs/47581324142):
+  workbench and independent export audits passed; the dated dependency assessment
+  is in [the security guide](security.md).
+
+The workbench and standalone export audits were re-run on December 6 during
+release preparation and both reported zero known vulnerabilities.
+
+The two-client published MCPack probe also passed against the production Forge
+build, and automated JWT export tests stop Forge before invoking the exported
+server. Superseded dependency PRs #31–#38, #40 and #41 and helper-export PR #42
+were consolidated into #46. Security backlog issue #43 closed on merge.
+
+The previous 0.10.0 acceptance record remains available in its
+[tagged checklist](https://github.com/ModernSoftware/modern-mcp-forge/blob/v0.10.0/docs/release-checklist.md).
+The following checkboxes are reusable guidance, not a claim that all manual
+scenarios have been repeated for this release.
 
 ## Scope and prerequisites
 
@@ -131,19 +155,19 @@ completed manual acceptance.
 ## Publication — only after acceptance
 
 - [ ] Resolve release-blocking findings and rerun affected checks on the final commit.
-- [ ] Confirm README, developer guide, changelog, package version, image examples and Compose version all agree on Forge 0.10.0.
+- [ ] Confirm README, developer guide, changelog, package version, image examples and Compose version all agree on Forge 0.11.0.
 - [ ] Keep MCPack pinned to its independently released 0.10.0; verify the frozen lockfile.
 - [ ] Verify no secrets, local databases, personal recordings or implementation handoff documents are tracked.
 - [ ] Record acceptance evidence and reconcile completed GitHub issues.
 - [ ] Merge the release candidate into the intended release branch/main after maintainer review.
-- [ ] Confirm the finalized changelog and record the actual publication date in the GitHub release.
-- [ ] Create tag `v0.10.0` on the reviewed commit and publish GitHub release notes.
-- [ ] Verify release workflow provenance, `0.10.0`/`0.10` image tags and `latest` only for a non-prerelease publication.
+- [ ] Confirm the finalized changelog and use the prepared [release notes](releases/v0.11.0.md); record the actual publication date in GitHub.
+- [ ] Create tag `v0.11.0` on the reviewed merge commit and wait for tag CI/security checks, then publish the GitHub release with the prepared notes.
+- [ ] Verify release workflow provenance, `0.11.0`/`0.11` image tags and `latest` only for a non-prerelease publication.
 - [ ] Fresh clone from the tag and fresh pull of the published image both work.
 
 Preparation of this checklist does not create a tag, release or published image.
 
-## MCPack 0.10.0 / JWT integration acceptance
+## MCPack 0.10.0 / JWT regression checklist
 
 - [ ] Run `bun run test:jwt`: both identities, Node/Python, tools/resources/prompts,
   spoofing/authentication rejection and clean protected export with Forge stopped.

@@ -1,11 +1,11 @@
 # Release scope and roadmap
 
-Forge 0.10.0 focuses on a complete local development loop: native authoring,
-Node/Python bridges, external HTTP connections, testing, agent exposure and
-standalone native export. Rehearsal findings determine release blockers;
-additional product features are separate increments.
+Forge 0.11.0 adds JWT authentication and trusted native identity to the local
+development workflow delivered in 0.10.0. It also clears the dependency security
+backlog and improves standalone helper exports. Forge and MCPack have independent
+versions; this release uses published MCPack 0.10.0.
 
-## Acceptance mapping
+## Previous release: 0.10.0 acceptance mapping
 
 The following work is included in Forge 0.10.0. Issue state may lag merged code;
 use the linked implementation and tests to reconcile GitHub, not the issue title
@@ -29,19 +29,23 @@ and named cases/exposure in [PR #27](https://github.com/ModernSoftware/modern-mc
 Acceptance is bounded by the documented feature scope, not universal framework
 compatibility or proof that every application is safe to run.
 
-The existing [PR #4](https://github.com/ModernSoftware/modern-mcp-forge/pull/4)
-tracks the complete `v0.10.0` release into `main`, including the security update
+[PR #4](https://github.com/ModernSoftware/modern-mcp-forge/pull/4)
+merged the `v0.10.0` release into `main`, including the security update
 in [PR #30](https://github.com/ModernSoftware/modern-mcp-forge/pull/30).
 The [release checklist](release-checklist.md) records the final manual and
 automated acceptance evidence. Tagging and publishing remain maintainer actions.
 
-## MCPack 0.10.0 integration update
+## Forge 0.11.0 acceptance
 
-JWT access-token validation and trusted native Node/Python identity are implemented
+[PR #46](https://github.com/ModernSoftware/modern-mcp-forge/pull/46) implements
+JWT access-token validation and trusted native Node/Python identity
 with a [local/Cognito workshop](jwt-authentication.md) and authenticated standalone
 export rehearsal. The SvelteKit 3 migration and patched dependencies replace the
 previous framework audit backlog; see [security](security.md). Customer login and
-identity-to-customer authorization remain gas-demo application work.
+identity-to-customer authorization remain gas-demo application work. The
+maintainer verified local and real Cognito M2M calls on 2026-12-06; details and
+automated evidence are in the [release checklist](release-checklist.md).
+[Release notes](releases/v0.11.0.md) are prepared for publication after final CI.
 
 ## Deferred work
 
@@ -56,11 +60,11 @@ identity-to-customer authorization remain gas-demo application work.
 | Broader authoring/testing | Folder editing, compilation, resource/prompt cases and a supported saved-case CI runner |
 | Broader MCP relay | Resource templates/subscriptions, server-initiated sampling/elicitation and task APIs |
 
-These are not hidden promises in the 0.10.0 release. Use the
+These features are outside the 0.11.0 release. Use the
 [release checklist](release-checklist.md) to finish acceptance before adding scope.
 
-## Authoring follow-ups after 0.10.0
+## Authoring follow-ups
 
 - Explore multiple helper files in the native and adapter editors, with scoped filesystem access, per-file revisions, unsaved-change guards and import navigation. Current implementations can already import helpers edited in an IDE.
 - Extend previewed shared-worker insertion beyond direct object/dictionary factories if real projects justify more patterns. Direct Node/Python factories already support adding tools, resources and prompts in the same module.
-- Evaluate live MCP catalog notifications and client behavior across source reloads, exposure changes and project switches. Reconnection remains the 0.10.0 workflow.
+- Evaluate live MCP catalog notifications and client behavior across source reloads, exposure changes and project switches. Reconnection remains the current workflow.
