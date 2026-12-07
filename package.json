@@ -39,7 +39,7 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.104",
     "@modelcontextprotocol/client": "^2.3.0",
-    "@modelcontextprotocol/server": "^2.3.0",
+    "@modelcontextprotocol/server": "^2.4.0",
     "@modern-software/mcpack": "0.10.0",
     "@strands-agents/sdk": "^1.17.0",
     "acorn": "8.18.0",
